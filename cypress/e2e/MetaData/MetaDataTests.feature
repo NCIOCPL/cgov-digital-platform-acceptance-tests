@@ -70,10 +70,10 @@ Feature: MetaData Tests
             | /news-events                                                                                | ncids_with_title    | Home and Landing                       |
             | /espanol/noticias                                                                           | ncids_with_title    | Home and Landing  Spanish              |
             | /grants-training                                                                            | ncids_with_title    | Home and Landing                       |
-            | /publications/dictionaries/cancer-terms                                                     | left_nav            | App Module                             |
-            | /espanol/publicaciones/diccionarios/diccionario-cancer                                      | left_nav            | App Module Spanish                     |
+            | /publications/dictionaries/cancer-terms                                                     | ncids_left_nav      | App Module                             |
+            | /espanol/publicaciones/diccionarios/diccionario-cancer                                      | ncids_left_nav      | App Module Spanish                     |
             | /research/participate/clinical-trials-search                                                | no_left_nav         | App Module                             |
-            | /espanol/buscar/resultados?swKeyword=cancer                                                 | no_left_nav         | App Module Spanish                     |
+            | /espanol/buscar/resultados?swKeyword=cancer                                                 | ncids_no_left_nav   | App Module Spanish                     |
             | /test/types/liver/what-is-liver-cancer/treatment                                            | Treatment: svpc     | PDQ Cancer Information Summary         |
             | /espanol/test/espanol/typos/higado/que-es-el-cancer-de-higado/tratamiento                   | Treatment: svpc     | PDQ Cancer Information Summary Spanish |
             | /types/breast/hp/breast-prevention-pdq                                                      | Prevention: default | PDQ Cancer Information Summary         |
