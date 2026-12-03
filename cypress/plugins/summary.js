@@ -1,0 +1,54 @@
+const { appendFileSync } = require('fs')
+const { basename } = require('path')
+
+const escapeHtml = (text) =>
+  String(text).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }[character]))
+
+const formatFailureSummary = (results, suiteName) => {
+  const failuresBySpec = new Map()
+
+  for (const run of results?.runs || []) {
+    for (const test of run.tests || []) {
+      if (test.state !== 'failed') {
+        continue
+      }
+
+      const feature = basename(run.spec.relative)
+      const titles = Array.isArray(test.title) ? test.title.filter(Boolean) : [test.title]
+      const scenario = titles[titles.length - 1] || 'Unnamed test'
+      const failures = failuresBySpec.get(feature) || []
+
+      failures.push(scenario)
+      failuresBySpec.set(feature, failures)
+    }
+  }
+
+  if (failuresBySpec.size === 0) {
+    return ''
+  }
+
+  const details = [...failuresBySpec].map(([feature, scenarios]) => {
+    const cases = scenarios.map((scenario) => `<li>${escapeHtml(scenario)}</li>`).join('\n')
+
+    return `<details>\n<summary>${escapeHtml(feature)} (${scenarios.length} failed)</summary>\n\n<ul>\n${cases}\n</ul>\n</details>`
+  })
+
+  return `## ${escapeHtml(suiteName)} regression failures\n\n${details.join('\n\n')}\n\n`
+}
+
+const appendFailureSummary = (results, suiteName) => {
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY
+  const summary = formatFailureSummary(results, suiteName)
+
+  if (summaryPath && summary) {
+    appendFileSync(summaryPath, summary)
+  }
+}
+
+module.exports = { appendFailureSummary, formatFailureSummary }
