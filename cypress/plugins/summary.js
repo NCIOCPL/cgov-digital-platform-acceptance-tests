@@ -10,7 +10,7 @@ const escapeHtml = (text) =>
     "'": '&#39;',
   }[character]))
 
-const formatFailureSummary = (results, suiteName) => {
+const formatFailureSummary = (results, suiteName, baseUrl) => {
   const failuresBySpec = new Map()
 
   for (const run of results?.runs || []) {
@@ -39,12 +39,12 @@ const formatFailureSummary = (results, suiteName) => {
     return `<details>\n<summary>${escapeHtml(feature)} (${scenarios.length} failed)</summary>\n\n<ul>\n${cases}\n</ul>\n</details>`
   })
 
-  return `## ${escapeHtml(suiteName)} regression failures\n\n${details.join('\n\n')}\n\n`
+  return `## ${escapeHtml(suiteName)} regression failures\n\n**Test target:** ${escapeHtml(baseUrl)}\n\n${details.join('\n\n')}\n\n`
 }
 
-const appendFailureSummary = (results, suiteName) => {
+const appendFailureSummary = (results, suiteName, baseUrl) => {
   const summaryPath = process.env.GITHUB_STEP_SUMMARY
-  const summary = formatFailureSummary(results, suiteName)
+  const summary = formatFailureSummary(results, suiteName, baseUrl)
 
   if (summaryPath && summary) {
     appendFileSync(summaryPath, summary)
