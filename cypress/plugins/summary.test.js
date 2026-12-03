@@ -18,9 +18,10 @@ test('groups failed scenarios by feature in expandable sections', () => {
         tests: [{ state: 'failed', title: ['Another failing scenario'] }],
       },
     ],
-  }, 'CMS')
+  }, 'CMS', 'https://ode.example.org')
 
   assert.match(summary, /## CMS regression failures/)
+  assert.match(summary, /\*\*Test target:\*\* https:\/\/ode\.example\.org/)
   assert.match(summary, /<summary>NCIDSHomeAndLanding\.feature \(2 failed\)<\/summary>/)
   assert.match(summary, /<li>First failing scenario<\/li>/)
   assert.match(summary, /<li>Second failing scenario<\/li>/)
@@ -29,15 +30,15 @@ test('groups failed scenarios by feature in expandable sections', () => {
 })
 
 test('escapes test names and omits summaries when there are no failures', () => {
-  assert.match(
-    formatFailureSummary({
-      runs: [{
-        spec: { relative: 'Example.feature' },
-        tests: [{ state: 'failed', title: ['<script>alert("x")</script>'] }],
-      }],
-    }, 'Front-end'),
-    /&lt;script&gt;alert\(&quot;x&quot;\)&lt;\/script&gt;/
-  )
+  const summary = formatFailureSummary({
+    runs: [{
+      spec: { relative: 'Example.feature' },
+      tests: [{ state: 'failed', title: ['<script>alert("x")</script>'] }],
+    }],
+  }, 'Front-end', 'https://ode.example.org/?a=1&b=2')
 
-  assert.equal(formatFailureSummary({ runs: [] }, 'CMS'), '')
+  assert.match(summary, /&lt;script&gt;alert\(&quot;x&quot;\)&lt;\/script&gt;/)
+  assert.match(summary, /\*\*Test target:\*\* https:\/\/ode\.example\.org\/\?a=1&amp;b=2/)
+
+  assert.equal(formatFailureSummary({ runs: [] }, 'CMS', 'https://ode.example.org'), '')
 })
