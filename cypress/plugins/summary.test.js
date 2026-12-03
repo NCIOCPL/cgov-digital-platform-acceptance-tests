@@ -1,6 +1,6 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { formatFailureSummary } = require('./summary')
+const { createTargetLink, formatFailureSummary, getTestOutputUrl } = require('./summary')
 
 test('groups failed scenarios by feature in expandable sections', () => {
   const summary = formatFailureSummary({
@@ -26,10 +26,11 @@ test('groups failed scenarios by feature in expandable sections', () => {
         tests: [{ state: 'failed', title: ['Another failing scenario'] }],
       },
     ],
-  }, 'CMS', 'https://ode.example.org')
+  }, 'CMS', 'https://ode.example.org', 'https://github.com/NCIOCPL/repo/actions/runs/123/job/456#step:5:1')
 
   assert.match(summary, /## CMS regression failures/)
-  assert.match(summary, /\*\*Test target:\*\* https:\/\/ode\.example\.org/)
+  assert.match(summary, /\*\*Test target:\*\* <a href="https:\/\/ode\.example\.org\/">https:\/\/ode\.example\.org<\/a>/)
+  assert.match(summary, /<a href="https:\/\/github\.com\/NCIOCPL\/repo\/actions\/runs\/123\/job\/456#step:5:1">View test output<\/a>/)
   assert.match(summary, /<summary>NCIDSHomeAndLanding\.feature \(2 failed\)<\/summary>/)
   assert.match(summary, /<li>First failing scenario<pre>/)
   assert.match(summary, /<pre><code>AssertionError: expected 404 to equal 200<\/code><\/pre>/)
@@ -53,7 +54,59 @@ test('escapes test names and omits summaries when there are no failures', () => 
 
   assert.match(summary, /&lt;script&gt;alert\(&quot;x&quot;\)&lt;\/script&gt;/)
   assert.match(summary, /&lt;img src=x onerror=alert\(1\)&gt;/)
-  assert.match(summary, /\*\*Test target:\*\* https:\/\/ode\.example\.org\/\?a=1&amp;b=2/)
+  assert.match(summary, /\*\*Test target:\*\* <a href="https:\/\/ode\.example\.org\/\?a=1&amp;b=2">https:\/\/ode\.example\.org\/\?a=1&amp;b=2<\/a>/)
+  assert.equal(createTargetLink('javascript:alert(1)'), 'javascript:alert(1)')
 
   assert.equal(formatFailureSummary({ runs: [] }, 'CMS', 'https://ode.example.org'), '')
+})
+
+test('links to the matching Cypress step in the current workflow job', async () => {
+  const environment = {
+    GITHUB_API_URL: process.env.GITHUB_API_URL,
+    GITHUB_REPOSITORY: process.env.GITHUB_REPOSITORY,
+    GITHUB_RUN_ID: process.env.GITHUB_RUN_ID,
+    GITHUB_SERVER_URL: process.env.GITHUB_SERVER_URL,
+    GITHUB_TOKEN: process.env.GITHUB_TOKEN,
+    TEST_STEP_NAME: process.env.TEST_STEP_NAME,
+  }
+  const originalFetch = global.fetch
+
+  Object.assign(process.env, {
+    GITHUB_API_URL: 'https://api.github.com',
+    GITHUB_REPOSITORY: 'NCIOCPL/repo',
+    GITHUB_RUN_ID: '123',
+    GITHUB_SERVER_URL: 'https://github.com',
+    GITHUB_TOKEN: 'test-token',
+    TEST_STEP_NAME: 'Run tests',
+  })
+  global.fetch = async (url, options) => {
+    assert.match(url, /actions\/runs\/123\/jobs/)
+    assert.equal(options.headers.Authorization.split(' ')[0], 'Bearer')
+    assert.equal(options.headers.Authorization.split(' ')[1], 'test-token')
+    return {
+      ok: true,
+      json: async () => ({
+        jobs: [{
+          id: 456,
+          steps: [{ name: 'Run tests', number: 5 }],
+        }],
+      }),
+    }
+  }
+
+  try {
+    assert.equal(
+      await getTestOutputUrl(),
+      'https://github.com/NCIOCPL/repo/actions/runs/123/job/456#step:5:1'
+    )
+  } finally {
+    global.fetch = originalFetch
+    for (const [key, value] of Object.entries(environment)) {
+      if (value === undefined) {
+        delete process.env[key]
+      } else {
+        process.env[key] = value
+      }
+    }
+  }
 })
