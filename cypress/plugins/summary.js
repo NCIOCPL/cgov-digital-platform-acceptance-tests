@@ -12,6 +12,12 @@ const escapeHtml = (text) =>
 
 const formatFailureSummary = (results, suiteName, baseUrl, testOutputUrl) => {
   const failuresBySpec = new Map()
+  const tests = (results?.runs || []).flatMap((run) => run.tests || [])
+  const totalTests = Number.isInteger(results?.totalTests) ? results.totalTests : tests.length
+  const totalFailed = Number.isInteger(results?.totalFailed)
+    ? results.totalFailed
+    : tests.filter((test) => test.state === 'failed').length
+  const failureRate = totalTests ? Math.round((totalFailed / totalTests) * 100) : 0
 
   for (const run of results?.runs || []) {
     for (const test of run.tests || []) {
@@ -32,10 +38,6 @@ const formatFailureSummary = (results, suiteName, baseUrl, testOutputUrl) => {
     }
   }
 
-  if (failuresBySpec.size === 0) {
-    return ''
-  }
-
   const details = [...failuresBySpec].map(([feature, scenarios]) => {
     const cases = scenarios.map(({ scenario, error }) => {
       const outputLink = testOutputUrl
@@ -50,7 +52,10 @@ const formatFailureSummary = (results, suiteName, baseUrl, testOutputUrl) => {
 
   const targetLink = createTargetLink(baseUrl)
 
-  return `## ${escapeHtml(suiteName)} regression failures\n\n**Test target:** ${targetLink}\n\n${details.join('\n\n')}\n\n`
+  const testDetails = `${totalFailed} of ${totalTests} tests failed (${failureRate}%)`
+  const failureDetails = details.length ? `\n${details.join('\n\n')}\n` : ''
+
+  return `## ${escapeHtml(suiteName)} regression results\n\n**Test target:** ${targetLink}\n\n**Tests:** ${testDetails}\n${failureDetails}\n`
 }
 
 const createTargetLink = (baseUrl) => {
@@ -109,7 +114,8 @@ const getTestOutputUrl = async () => {
 
 const appendFailureSummary = async (results, suiteName, baseUrl) => {
   const summaryPath = process.env.GITHUB_STEP_SUMMARY
-  const failedTests = results?.runs?.some((run) => run.tests?.some((test) => test.state === 'failed'))
+  const failedTests = results?.totalFailed > 0
+    || results?.runs?.some((run) => run.tests?.some((test) => test.state === 'failed'))
   const testOutputUrl = failedTests ? await getTestOutputUrl() : ''
   const summary = formatFailureSummary(results, suiteName, baseUrl, testOutputUrl)
 

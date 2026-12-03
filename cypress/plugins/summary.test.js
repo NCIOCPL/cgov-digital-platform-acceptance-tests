@@ -4,6 +4,8 @@ const { createTargetLink, formatFailureSummary, getTestOutputUrl } = require('./
 
 test('groups failed scenarios by feature in expandable sections', () => {
   const summary = formatFailureSummary({
+    totalTests: 4,
+    totalFailed: 3,
     runs: [
       {
         spec: { relative: 'CMS/NCIDSHomeAndLanding.feature' },
@@ -28,8 +30,9 @@ test('groups failed scenarios by feature in expandable sections', () => {
     ],
   }, 'CMS', 'https://ode.example.org', 'https://github.com/NCIOCPL/repo/actions/runs/123/job/456#step:5:1')
 
-  assert.match(summary, /## CMS regression failures/)
+  assert.match(summary, /## CMS regression results/)
   assert.match(summary, /\*\*Test target:\*\* <a href="https:\/\/ode\.example\.org\/">https:\/\/ode\.example\.org<\/a>/)
+  assert.match(summary, /\*\*Tests:\*\* 3 of 4 tests failed \(75%\)/)
   assert.match(summary, /<a href="https:\/\/github\.com\/NCIOCPL\/repo\/actions\/runs\/123\/job\/456#step:5:1">View test output<\/a>/)
   assert.match(summary, /<summary>NCIDSHomeAndLanding\.feature \(2 failed\)<\/summary>/)
   assert.match(summary, /<li>First failing scenario<pre>/)
@@ -40,8 +43,10 @@ test('groups failed scenarios by feature in expandable sections', () => {
   assert.doesNotMatch(summary, /Passing scenario/)
 })
 
-test('escapes test names and omits summaries when there are no failures', () => {
+test('escapes test names and reports totals when there are no failures', () => {
   const summary = formatFailureSummary({
+    totalTests: 1,
+    totalFailed: 1,
     runs: [{
       spec: { relative: 'Example.feature' },
       tests: [{
@@ -57,7 +62,14 @@ test('escapes test names and omits summaries when there are no failures', () => 
   assert.match(summary, /\*\*Test target:\*\* <a href="https:\/\/ode\.example\.org\/\?a=1&amp;b=2">https:\/\/ode\.example\.org\/\?a=1&amp;b=2<\/a>/)
   assert.equal(createTargetLink('javascript:alert(1)'), 'javascript:alert(1)')
 
-  assert.equal(formatFailureSummary({ runs: [] }, 'CMS', 'https://ode.example.org'), '')
+  const passingSummary = formatFailureSummary({
+    totalTests: 10,
+    totalFailed: 0,
+    runs: [{ tests: Array.from({ length: 10 }, () => ({ state: 'passed' })) }],
+  }, 'CMS', 'https://ode.example.org')
+  assert.match(passingSummary, /## CMS regression results/)
+  assert.match(passingSummary, /\*\*Tests:\*\* 0 of 10 tests failed \(0%\)/)
+  assert.doesNotMatch(passingSummary, /<details>/)
 })
 
 test('links to the matching Cypress step in the current workflow job', async () => {
