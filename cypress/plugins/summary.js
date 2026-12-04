@@ -17,7 +17,7 @@ const formatFailureSummary = (results, suiteName, baseUrl, testOutputUrl) => {
   const totalFailed = Number.isInteger(results?.totalFailed)
     ? results.totalFailed
     : tests.filter((test) => test.state === 'failed').length
-  const failureRate = totalTests ? Math.round((totalFailed / totalTests) * 100) : 0
+  const failureRate = totalTests ? ((totalFailed / totalTests) * 100).toFixed(1) : '0.0'
 
   for (const run of results?.runs || []) {
     for (const test of run.tests || []) {
@@ -41,10 +41,10 @@ const formatFailureSummary = (results, suiteName, baseUrl, testOutputUrl) => {
   const details = [...failuresBySpec].map(([feature, scenarios]) => {
     const cases = scenarios.map(({ scenario, error }) => {
       const outputLink = testOutputUrl
-        ? ` <a href="${escapeHtml(testOutputUrl)}">View test output</a>`
+        ? ` - <a href="${escapeHtml(testOutputUrl)}">View test output</a>`
         : ''
 
-      return `<li>${escapeHtml(scenario)}<pre><code>${escapeHtml(error)}</code></pre>${outputLink}</li>`
+      return `<li>${escapeHtml(scenario)}${outputLink}<pre><code>${escapeHtml(error)}</code></pre></li>`
     }).join('\n')
 
     return `<details>\n<summary>${escapeHtml(feature)} (${scenarios.length} failed)</summary>\n\n<ul>\n${cases}\n</ul>\n</details>`

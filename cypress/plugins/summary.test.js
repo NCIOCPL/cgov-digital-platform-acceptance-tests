@@ -4,7 +4,7 @@ const { createTargetLink, formatFailureSummary, getTestOutputUrl } = require('./
 
 test('groups failed scenarios by feature in expandable sections', () => {
   const summary = formatFailureSummary({
-    totalTests: 4,
+    totalTests: 971,
     totalFailed: 3,
     runs: [
       {
@@ -32,12 +32,12 @@ test('groups failed scenarios by feature in expandable sections', () => {
 
   assert.match(summary, /## CMS regression results/)
   assert.match(summary, /\*\*Test target:\*\* <a href="https:\/\/ode\.example\.org\/">https:\/\/ode\.example\.org<\/a>/)
-  assert.match(summary, /\*\*Tests:\*\* 3 of 4 tests failed \(75%\)/)
+  assert.match(summary, /\*\*Tests:\*\* 3 of 971 tests failed \(0\.3%\)/)
   assert.match(summary, /<a href="https:\/\/github\.com\/NCIOCPL\/repo\/actions\/runs\/123\/job\/456#step:5:1">View test output<\/a>/)
   assert.match(summary, /<summary>NCIDSHomeAndLanding\.feature \(2 failed\)<\/summary>/)
-  assert.match(summary, /<li>First failing scenario<pre>/)
+  assert.match(summary, /<li>First failing scenario - <a href="https:\/\/github\.com\/NCIOCPL\/repo\/actions\/runs\/123\/job\/456#step:5:1">View test output<\/a><pre>/)
   assert.match(summary, /<pre><code>AssertionError: expected 404 to equal 200<\/code><\/pre>/)
-  assert.match(summary, /<li>Second failing scenario<pre>/)
+  assert.match(summary, /<li>Second failing scenario - <a href="https:\/\/github\.com\/NCIOCPL\/repo\/actions\/runs\/123\/job\/456#step:5:1">View test output<\/a><pre>/)
   assert.match(summary, /<pre><code>expected &lt;h1&gt; to contain &quot;Home&quot;<\/code><\/pre>/)
   assert.match(summary, /<summary>OtherFeature\.feature \(1 failed\)<\/summary>/)
   assert.doesNotMatch(summary, /Passing scenario/)
@@ -68,7 +68,7 @@ test('escapes test names and reports totals when there are no failures', () => {
     runs: [{ tests: Array.from({ length: 10 }, () => ({ state: 'passed' })) }],
   }, 'CMS', 'https://ode.example.org')
   assert.match(passingSummary, /## CMS regression results/)
-  assert.match(passingSummary, /\*\*Tests:\*\* 0 of 10 tests failed \(0%\)/)
+  assert.match(passingSummary, /\*\*Tests:\*\* 0 of 10 tests failed \(0\.0%\)/)
   assert.doesNotMatch(passingSummary, /<details>/)
 })
 
