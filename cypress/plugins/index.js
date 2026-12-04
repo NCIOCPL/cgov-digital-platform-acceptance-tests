@@ -12,11 +12,15 @@
 // the project's config changing)
 const cucumber = require('cypress-cucumber-preprocessor').default;
 const { rmdir } = require('fs')
+const { appendFailureSummary } = require('./summary')
 
 module.exports = (on, config) => {
   // `on` is used to hook into various events Cypress emits
   // `config` is the resolved Cypress config
   on('file:preprocessor', cucumber())
+  on('after:run', async (results) => {
+    await appendFailureSummary(results, process.env.TEST_SUITE, process.env.BASE_URL)
+  })
   on('task', {
     deleteFolder(folderName) {
         return new Promise((resolve, reject) => {
@@ -33,6 +37,3 @@ module.exports = (on, config) => {
     },
 })
 }
-
-
-
