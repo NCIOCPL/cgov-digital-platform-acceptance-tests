@@ -18,8 +18,8 @@ module.exports = (on, config) => {
   // `on` is used to hook into various events Cypress emits
   // `config` is the resolved Cypress config
   on('file:preprocessor', cucumber())
-  on('after:run', async (results) => {
-    await appendFailureSummary(results, process.env.TEST_SUITE, process.env.BASE_URL)
+  on('after:run', (results) => {
+    appendFailureSummary(results, process.env.TEST_SUITE, process.env.BASE_URL)
   })
   on('task', {
     deleteFolder(folderName) {

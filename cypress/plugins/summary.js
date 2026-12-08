@@ -10,7 +10,7 @@ const escapeHtml = (text) =>
     "'": '&#39;',
   }[character]))
 
-const formatFailureSummary = (results, suiteName, baseUrl, testOutputUrl) => {
+const formatFailureSummary = (results, suiteName, baseUrl) => {
   const failuresBySpec = new Map()
   const tests = (results?.runs || []).flatMap((run) => run.tests || [])
   const totalTests = Number.isInteger(results?.totalTests) ? results.totalTests : tests.length
@@ -39,13 +39,9 @@ const formatFailureSummary = (results, suiteName, baseUrl, testOutputUrl) => {
   }
 
   const details = [...failuresBySpec].map(([feature, scenarios]) => {
-    const cases = scenarios.map(({ scenario, error }) => {
-      const outputLink = testOutputUrl
-        ? ` - <a href="${escapeHtml(testOutputUrl)}">View test output</a>`
-        : ''
-
-      return `<li>${escapeHtml(scenario)}${outputLink}<pre><code>${escapeHtml(error)}</code></pre></li>`
-    }).join('\n')
+    const cases = scenarios.map(({ scenario, error }) =>
+      `<li>${escapeHtml(scenario)}<pre><code>${escapeHtml(error)}</code></pre></li>`
+    ).join('\n')
 
     return `<details>\n<summary>${escapeHtml(feature)} (${scenarios.length} failed)</summary>\n\n<ul>\n${cases}\n</ul>\n</details>`
   })
@@ -73,51 +69,9 @@ const createTargetLink = (baseUrl) => {
   }
 }
 
-const getTestOutputUrl = async () => {
-  const {
-    GITHUB_API_URL,
-    GITHUB_REPOSITORY,
-    GITHUB_RUN_ID,
-    GITHUB_SERVER_URL,
-    GITHUB_TOKEN,
-    TEST_STEP_NAME,
-  } = process.env
-  const runUrl = `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}`
-
-  try {
-    const response = await fetch(
-      `${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100&filter=latest`,
-      {
-        headers: {
-          Accept: 'application/vnd.github+json',
-          Authorization: ['Bearer', GITHUB_TOKEN].join(' '),
-        },
-      }
-    )
-    if (!response.ok) {
-      return runUrl
-    }
-
-    const { jobs } = await response.json()
-    const job = jobs.find((candidate) =>
-      candidate.steps?.some((step) => step.name === TEST_STEP_NAME)
-    )
-    const step = job?.steps.find((candidate) => candidate.name === TEST_STEP_NAME)
-
-    return job && step
-      ? `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/job/${job.id}#step:${step.number}:1`
-      : runUrl
-  } catch {
-    return runUrl
-  }
-}
-
-const appendFailureSummary = async (results, suiteName, baseUrl) => {
+const appendFailureSummary = (results, suiteName, baseUrl) => {
   const summaryPath = process.env.GITHUB_STEP_SUMMARY
-  const failedTests = results?.totalFailed > 0
-    || results?.runs?.some((run) => run.tests?.some((test) => test.state === 'failed'))
-  const testOutputUrl = failedTests ? await getTestOutputUrl() : ''
-  const summary = formatFailureSummary(results, suiteName, baseUrl, testOutputUrl)
+  const summary = formatFailureSummary(results, suiteName, baseUrl)
 
   if (summaryPath && summary) {
     appendFileSync(summaryPath, summary)
@@ -128,5 +82,4 @@ module.exports = {
   appendFailureSummary,
   createTargetLink,
   formatFailureSummary,
-  getTestOutputUrl,
 }
