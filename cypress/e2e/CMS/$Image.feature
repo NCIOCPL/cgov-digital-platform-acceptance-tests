@@ -35,8 +35,8 @@ Feature: User creating an image
             | Meta Description | Mini Landing Page to test Image  Meta Description | field_page_description |
         And user selects "Automated Test Image" as Promotional Image from the list of images
         And browser waits
-        And user selects "Add Two Item Feature Card Row" content item
-        And user clicks on "Featured Item" link in the "Internal Feature Card" text area
+        And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" from the Contents dropdown
+        And user clicks on "Featured Item" in the NCIDS internal card
         And user clicks on "Select content" button item
         And user selects "Article to test Image" item from main page content
         And user clicks on "Select content" button to select item
@@ -79,7 +79,7 @@ Feature: User creating an image
         And credit reads "Test Credit"
         And "Enlarge Image" button is displayed
         When user is navigating to the front end site with path site section plus "mini-landing-page-image"
-        Then feature card image is displaying "feature_card_image"
+        Then feature card image is displaying "main_image"
         And item in the list has an image "thumbnail_image"
 
     Scenario: Translate an image

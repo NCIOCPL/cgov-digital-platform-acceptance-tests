@@ -360,12 +360,12 @@ And('citation number {int} titled {string} has no link', (num, citText) => {
     cy.get('@cit').find('a').should('not.exist')
 })
 
-And('user selects the {string} content item', (dropDown) => {
-    cy.get(`input[id*="edit-field-landing-contents-add-more-add-more-button-cgov-two-item-feature-row"]`).click({ force: true });
+And('user selects the {string} from the Contents dropdown', (item) => {
+    cy.get(`.placeholder:contains("Contents")`).parent().find(`input[value="${item}"]`).click({ force: true });
 });
 
-And('user clicks on the {string} link in the {string} text area', (title, cardOption) => {
-    cy.get(`summary.claro-details__summary:contains('${title}')`).click();
+And('user clicks on {string} in the NCIDS internal card', (title) => {
+    cy.get(`summary[aria-expanded="false"]:contains('${title}')`).click();
 });
 
 And('user removes {string} section', (removeSection) => {
@@ -494,11 +494,11 @@ And('the Card Title has a link {string} with href {string}', (linkText, linkHref
     if (linkHref.includes("{YEAR}")) {
         linkHref = linkHref.replaceAll("{YEAR}", currYear);
     }
-    cy.get(`a[href*="${linkHref}"] h3:contains('${linkText}')`).should('be.visible');
+    cy.get(`.cgdp-feature-card-row a[href*="${linkHref}"] .nci-card__title:contains('${linkText}')`).should('be.visible');
 });
 
 And('feature card description reads {string}', (description) => {
-    cy.get(`div.feature-card p:contains('${description}')`).should('be.visible');
+    cy.get(`.cgdp-feature-card-row .nci-card__body p:contains('${description}')`).should('be.visible');
 });
 
 And('user fills out the following fields', (dataTable) => {

@@ -152,7 +152,7 @@ Then('the promo image is matching the earlier selected image', () => {
     const expectedSrc = promoImgSrc.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '');
     const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '')
 
-    cy.get('div.feature-card').find('img').then($el => {
+    cy.get('.cgdp-feature-card-row .nci-card img').then($el => {
         const source = $el[0].getAttribute('src');
         const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '')
         expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''))

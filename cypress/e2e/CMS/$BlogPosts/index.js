@@ -221,7 +221,7 @@ Then('the promo image is matching the earlier selected image', () => {
     const expectedSrc = (Cypress.env('tempImg').replace(/\?itok=[\S]+/, '')).replace(/^(.*?)\/public/, '');
     const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '')
 
-    cy.get('div.feature-card').find('img').then($el => {
+    cy.get('.cgdp-feature-card-row .nci-card img').then($el => {
         const source = $el[0].getAttribute('src');
         const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '')
         expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''))
@@ -319,6 +319,5 @@ And('user clicks on title with url spanish path {string} plus {string}', (spPath
 Given('user is navigating to the front end site with spanish path {string} plus {string}', (spPath, title) => {
     cy.visit(`${frontEndBaseUrl}${spPath}/${title}-${randomStr}`, { retryOnStatusCodeFailure: true });
 })
-
 
 

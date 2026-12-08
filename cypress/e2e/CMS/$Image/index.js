@@ -127,7 +127,7 @@ And('{string} button is displayed', (enlarge) => {
 });
 
 Then('feature card image is displaying {string}', (image) => {
-    cy.get('.feature-primary.flex-columns.row img').should('have.attr','src').then((attrSrc) => {
+    cy.get('.cgdp-feature-card-row .nci-card img').should('have.attr','src').then((attrSrc) => {
         expect(attrSrc).to.include(image);
     })
 });
