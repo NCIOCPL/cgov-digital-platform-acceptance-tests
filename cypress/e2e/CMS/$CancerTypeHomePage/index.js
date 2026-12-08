@@ -1,6 +1,5 @@
 /// <reference types="Cypress" />
 import { And, Then } from 'cypress-cucumber-preprocessor/steps';
-import { extractImgName } from "../../../utils/extractImgName.js";
 
 
 const siteSection = Cypress.env('test_site_section');
@@ -268,23 +267,10 @@ And('user remembers the source of selected promo image for further verification'
     cy.get('div[id*="edit-field-image-promotional"] img').then($el => {
        const imgSrc = $el[0].getAttribute('src').replace('.webp', '')
          cy.task('setSharedValue', {
-        key: 'tempImg',
+        key: 'featuredPromoImgSrc',
         value: imgSrc
       });
     });
-});
-
-Then('the promo image is matching the earlier selected image', () => {
-     cy.task('getSharedValue', 'tempImg').then((tempImg) => {
-    const expectedSrc = tempImg.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '');
-    const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '')
-
-    cy.get('.cgdp-feature-card-row .nci-card img').then($el => {
-        const source = $el[0].getAttribute('src');
-        const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '')
-        expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''))
-    })
-})
 });
 
 And('Current Page Audience dropdown has the following values', (dataTable) => {

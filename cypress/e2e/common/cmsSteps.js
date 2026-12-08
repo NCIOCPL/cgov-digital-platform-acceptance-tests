@@ -1,5 +1,6 @@
 /// <reference types="Cypress" />
 import { And, Then, Given, When } from 'cypress-cucumber-preprocessor/steps';
+import { extractImgName } from "../../utils/extractImgName.js";
 
 
 const username = Cypress.env('admin_username');
@@ -499,6 +500,19 @@ And('the Card Title has a link {string} with href {string}', (linkText, linkHref
 
 And('feature card description reads {string}', (description) => {
     cy.get(`.cgdp-feature-card-row .nci-card__body p:contains('${description}')`).should('be.visible');
+});
+
+Then('the promo image is matching the earlier selected image', () => {
+    cy.task('getSharedValue', 'featuredPromoImgSrc').then((promoImgSrc) => {
+        const expectedSrc = promoImgSrc.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '');
+        const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '');
+
+        cy.get('.cgdp-feature-card-row .nci-card img').then($el => {
+            const source = $el[0].getAttribute('src');
+            const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '');
+            expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''));
+        });
+    });
 });
 
 And('user fills out the following fields', (dataTable) => {

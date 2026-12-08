@@ -1,6 +1,5 @@
 /// <reference types="Cypress" />
 import { And } from 'cypress-cucumber-preprocessor/steps';
-import { extractImgName } from "../../../utils/extractImgName.js";
 
 const siteSection = Cypress.env('test_site_section');
 
@@ -70,7 +69,7 @@ And('user remembers the source of selected lead image for further verification',
 
 And('user remembers the source of selected promo image for further verification', () => {
     cy.get('div[id*="edit-field-image-promotional"] img').then($el => {
-         Cypress.env('tempVar1',$el[0].getAttribute('src').replace('.webp', ''))
+         cy.task('setSharedValue', { key: 'featuredPromoImgSrc', value: $el[0].getAttribute('src').replace('.webp', '') })
     });
 });
 
@@ -158,17 +157,6 @@ And('event date does not display time', () => {
 
 And('user removes the Lead Image', () => {
     cy.get('#edit-field-image-article-current-items-0-remove-button').click({ force: true })
-});
-
-Then('the promo image is matching the earlier selected image', () => {
-    const expectedSrc = ( Cypress.env('tempVar1').replace(/\?itok=[\S]+/, '')).replace(/^(.*?)\/public/, '');
-    const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '')
-
-    cy.get('.cgdp-feature-card-row .nci-card img').then($el => {
-        const source = $el[0].getAttribute('src');
-        const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '')
-        expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''))
-    })
 });
 
 And('user enters {string} in the Venue field', (venue) => {
