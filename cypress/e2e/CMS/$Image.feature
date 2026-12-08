@@ -36,6 +36,9 @@ Feature: User creating an image
         And user selects "Automated Test Image" as Promotional Image from the list of images
         And browser waits
         And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" from the Contents dropdown
+        And user fills out the following fields
+            | fieldLabel | value              | field_name                                                            |
+            | Heading    | 3 Feature Card Row | field_landing_contents[0][subform][field_container_heading][0][value] |
         And user clicks on "Featured Item" in the NCIDS internal card
         And user clicks on "Select content" button item
         And user selects "Article to test Image" item from main page content

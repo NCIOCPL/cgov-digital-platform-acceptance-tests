@@ -219,6 +219,9 @@ Feature: As a cms user I want to be able to create Blog Series content type to p
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
         And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" from the Contents dropdown
+        And user fills out the following fields
+            | fieldLabel | value              | field_name                                                            |
+            | Heading    | 3 Feature Card Row | field_landing_contents[0][subform][field_container_heading][0][value] |
         And user clicks on "Featured Item" in the NCIDS internal card
         And browser waits
         And user clicks on "Select content" button item
