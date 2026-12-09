@@ -1,6 +1,5 @@
 /// <reference types="Cypress" />
 import { And, Given } from 'cypress-cucumber-preprocessor/steps';
-import { extractImgName } from "../../../utils/extractImgName.js";
 const months = [
     'January',
     'February',
@@ -64,7 +63,7 @@ And('user remembers the source of selected lead image for further verification',
 
 And('user remembers the source of selected promo image for further verification', () => {
     cy.get('details img').eq(1).then($el => {
-        Cypress.env('tempImg',$el[0].getAttribute('src').replace('.webp',''))
+        cy.task('setSharedValue', { key: 'featuredPromoImgSrc', value: $el[0].getAttribute('src').replace('.webp','') })
     });
 });
 
@@ -217,17 +216,6 @@ And('user selects {string} from Blog Series dropdown', (blogSeries) => {
     })
 });
 
-Then('the promo image is matching the earlier selected image', () => {
-    const expectedSrc = (Cypress.env('tempImg').replace(/\?itok=[\S]+/, '')).replace(/^(.*?)\/public/, '');
-    const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '')
-
-    cy.get('div.feature-card').find('img').then($el => {
-        const source = $el[0].getAttribute('src');
-        const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '')
-        expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''))
-    })
-});
-
 /*----------- Translation of Blog Post -------------*/
 And('Author was translated as {string}', (authorTranslated) => {
     cy.get(`label:contains("${authorTranslated}")`).should('be.visible')
@@ -319,6 +307,4 @@ And('user clicks on title with url spanish path {string} plus {string}', (spPath
 Given('user is navigating to the front end site with spanish path {string} plus {string}', (spPath, title) => {
     cy.visit(`${frontEndBaseUrl}${spPath}/${title}-${randomStr}`, { retryOnStatusCodeFailure: true });
 })
-
-
 

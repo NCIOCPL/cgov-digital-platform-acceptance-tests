@@ -1,6 +1,5 @@
 /// <reference types="Cypress" />
 import { And } from 'cypress-cucumber-preprocessor/steps';
-import { extractImgName } from "../../../utils/extractImgName.js";
 
 const siteSection = Cypress.env('test_site_section');
 const frontEndBaseUrl = Cypress.env('front_end_base_url');
@@ -99,7 +98,7 @@ And('user remembers the source of selected promo image for further verification'
     cy.get('div[id*="edit-field-image-promotional"] img').then($el => {
         const promoImg = $el[0].getAttribute('src').replace('.webp','')
          cy.task('setSharedValue', {
-            key: 'promoImgSrc',
+            key: 'featuredPromoImgSrc',
             value: promoImg
         });
     });
@@ -145,19 +144,6 @@ And('user selects {string} content item', (dropDown) => {
 
 And('user clicks on {string} link in the {string} text area', (title, cartOption) => {
     cy.get(`div.paragraph-type-title:contains('${cartOption}')`).parent().parent().find(`span:contains('${title}')`).parent().click();
-});
-
-Then('the promo image is matching the earlier selected image', () => {
-      cy.task('getSharedValue', 'promoImgSrc').then((promoImgSrc) => {
-    const expectedSrc = promoImgSrc.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '');
-    const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '')
-
-    cy.get('div.feature-card').find('img').then($el => {
-        const source = $el[0].getAttribute('src');
-        const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '')
-        expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''))
-    })
-})
 });
 
 And('Link section under related resources was translated as {string}', (linkText) => {
