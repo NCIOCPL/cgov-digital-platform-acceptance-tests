@@ -26,4 +26,7 @@ jobs:
         run: npm ci
       - name: Run Smoke Tests
         run: npm run cypress:smoke
+        env:
+          TEST_SUITE: Production smoke
+          TEST_TARGETS: https://www.cancer.gov,https://dceg.cancer.gov,https://dctd.cancer.gov,https://nationalcancerplan.cancer.gov,https://prescancerpanel.cancer.gov,https://sbir.cancer.gov,https://techtransfer.cancer.gov
         

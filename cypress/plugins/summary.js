@@ -46,7 +46,7 @@ const formatFailureSummary = (results, suiteName, baseUrl) => {
     return `<details>\n<summary>${escapeHtml(feature)} (${scenarios.length} failed)</summary>\n\n<ul>\n${cases}\n</ul>\n</details>`
   })
 
-  const targetLink = createTargetLink(baseUrl)
+  const targetLink = (Array.isArray(baseUrl) ? baseUrl : [baseUrl]).map(createTargetLink).join(', ')
 
   const testDetails = `${totalFailed} of ${totalTests} tests failed (${failureRate}%)`
   const failureDetails = details.length ? `\n${details.join('\n\n')}\n` : ''
