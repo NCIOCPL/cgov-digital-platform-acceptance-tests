@@ -33,14 +33,14 @@ const formatFailureSummary = (results, suiteName, baseUrl) => {
       const error = test.displayError || test.err?.message || test.err?.stack || 'Assertion details unavailable'
       const errorMessage = String(error).split(/\r?\n/, 1)[0]
 
-      failures.push({ scenario, error: errorMessage })
+      failures.push({ scenario, error: errorMessage, links: test.links || [] })
       failuresBySpec.set(feature, failures)
     }
   }
 
   const details = [...failuresBySpec].map(([feature, scenarios]) => {
-    const cases = scenarios.map(({ scenario, error }) =>
-      `<li>${escapeHtml(scenario)}<pre><code>${escapeHtml(error)}</code></pre></li>`
+    const cases = scenarios.map(({ scenario, error, links }) =>
+      `<li>${escapeHtml(scenario)}${links.map(({ label, url }) => `<br>${escapeHtml(label)}: ${createTargetLink(url)}`).join('')}<pre><code>${escapeHtml(error)}</code></pre></li>`
     ).join('\n')
 
     return `<details>\n<summary>${escapeHtml(feature)} (${scenarios.length} failed)</summary>\n\n<ul>\n${cases}\n</ul>\n</details>`
