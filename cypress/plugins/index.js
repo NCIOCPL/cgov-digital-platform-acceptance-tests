@@ -19,7 +19,7 @@ module.exports = (on, config) => {
   // `config` is the resolved Cypress config
   on('file:preprocessor', cucumber())
   on('after:run', (results) => {
-    appendFailureSummary(results, process.env.TEST_SUITE, process.env.BASE_URL)
+    appendFailureSummary(results, process.env.TEST_SUITE, process.env.TEST_TARGETS?.split(',') || config.baseUrl)
   })
   on('task', {
     deleteFolder(folderName) {

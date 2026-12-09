@@ -72,3 +72,11 @@ test('escapes test names and reports totals when there are no failures', () => {
   assert.doesNotMatch(passingSummary, /<details>/)
   assert.doesNotMatch(passingSummary, /View test output/)
 })
+
+test('links each production smoke test target', () => {
+  const summary = formatFailureSummary({ totalTests: 1, totalFailed: 0 }, 'Production smoke', [
+    'https://www.cancer.gov', 'https://dceg.cancer.gov',
+  ])
+  assert.match(summary, /<a href="https:\/\/www\.cancer\.gov\/">https:\/\/www\.cancer\.gov<\/a>/)
+  assert.match(summary, /<a href="https:\/\/dceg\.cancer\.gov\/">https:\/\/dceg\.cancer\.gov<\/a>/)
+})

@@ -34,7 +34,7 @@ jobs:
       ### Run Cypress functional tests
       - name: Run tests
         run:
-          CYPRESS_baseUrl="$BASE_URL" CYPRESS_front_end_base_url="$BASE_URL" CYPRESS_ocpl_password='${{ secrets.ocpl_password }}' CYPRESS_admin_password='${{ secrets.admin_password }}' npm test
+          TEST_SUITE="Front-end" CYPRESS_baseUrl="$BASE_URL" CYPRESS_front_end_base_url="$BASE_URL" CYPRESS_ocpl_password='${{ secrets.ocpl_password }}' CYPRESS_admin_password='${{ secrets.admin_password }}' npm test
           ## Upload screenshots of failed tests
       - uses: actions/upload-artifact@v4
         name: Upload failed tests
