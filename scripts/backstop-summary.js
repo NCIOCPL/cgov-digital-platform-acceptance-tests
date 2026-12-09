@@ -18,7 +18,7 @@ const pageLinks = (pair, target) => {
     : []
   const base = bases.find((value) => testUrl.startsWith(value) &&
     ['', '/', '?', '#'].includes(testUrl.charAt(value.length)))
-  const path = pair.scenario?.testPath || (base && testUrl.slice(base.length))
+  const path = base && (pair.scenario?.testPath ?? testUrl.slice(base.length))
   if (typeof path === 'string' && !path.includes('\\') && (path === '' || (path.startsWith('/') && !path.startsWith('//')) || path.startsWith('?') || path.startsWith('#'))) {
     const productionUrl = new URL(`https://www.cancer.gov${path}`)
     if (productionUrl.origin === 'https://www.cancer.gov') {

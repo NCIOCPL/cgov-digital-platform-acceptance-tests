@@ -49,7 +49,8 @@ test('links each failed comparison to its production and actual test page', () =
 test('does not make unsafe or invented page links', () => {
   const summary = formatBackstopSummary({ tests: [
     { status: 'fail', pair: { label: 'Unsafe', url: 'javascript:alert(1)' } },
-    { status: 'fail', pair: { label: 'Unknown', url: 'https://other.example.org/path' } },
+    { status: 'fail', pair: { label: 'Unknown', url: 'https://other.example.org/path',
+      scenario: { testPath: '/types/breast' } } },
     { status: 'fail', pair: { label: 'Missing' } },
     { status: 'fail', pair: { scenario: { label: 'Redirect', url: 'https://test.example.org/path',
       testPath: '/\\other.example.org/path' } } },
