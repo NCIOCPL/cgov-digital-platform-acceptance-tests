@@ -58,7 +58,6 @@ Feature: As an admin, I want to be able to login to CMS and use main menu bar fo
             | title               |
             | Development         |
             | Search and metadata |
-            | Web services        |
             | System              |
             | User interface      |
             | Media               |

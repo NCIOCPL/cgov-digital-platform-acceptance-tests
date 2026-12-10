@@ -170,5 +170,5 @@ And('dates were translated as follows', (dataTable) => {
 })
 
 And('user clicks on title with url spanish path {string} site section plus {string}', (spPath, purl) => {
-    cy.get(`a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
 });
