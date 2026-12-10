@@ -321,19 +321,21 @@ Then('{string} label is displayed {int} times', (contentType, num) => {
     cy.get(`.layout-region.layout-region-node-main label:contains('${contentType}')`).should('have.length', num)
 })
 
-//this needs to be pass, the iframe locators are the same.
+function getCitationField(num) {
+    return cy.get(`textarea[name="field_citation[${num - 1}][subform][field_citation_content][0][value]"]`)
+        .closest('.js-form-item');
+}
+
 And('user types {string} in the {int} citation body field', (value, num) => {
-    
-    cy.get('table[id*="field-citation-values"]').find('.ck-content[contenteditable=true]').eq(num-1).then(el => {
-        const editor = el[0].ckeditorInstance
-        editor.data.set(value)
-    });
-    
-})
+    getCitationField(num).find('.ck-editor__editable[contenteditable=true]')
+        .should('have.length', 1)
+        .its('0.ckeditorInstance').should('exist')
+        .then(editor => editor.setData(value));
+});
 
 And('user clicks on icon to add a link to {int} citation', (num) => {
-    cy.get("table[id*='field-citation-values'] button[data-cke-tooltip-text*='Link']").eq(num - 1).click()
-})
+    getCitationField(num).find('button[data-cke-tooltip-text^="Link"]').click();
+});
 
 And('user types {string} in the citation url field and saves it', (link) => {
     cy.get("div[class='ck ck-labeled-field-view__input-wrapper']").find('input[class*="form-linkit"]').focus().type(link)
