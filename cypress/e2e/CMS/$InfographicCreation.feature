@@ -47,7 +47,7 @@ Feature: As a cms user I want to be able to create an Infographic media content 
         And the tool bar appears at the top
         When user clicks on "Content" tab
         And user clicks on "Media" sub tab
-        And user clicks on title with url "test-infographic" from the list of content
+        And user clicks on title with url "test-infographic" from the list of media
         And user clicks on the tool bar status button "Review"
         And user clicks "Publish" button from Moderation sidebar
 

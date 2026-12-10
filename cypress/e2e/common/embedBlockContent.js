@@ -82,7 +82,7 @@ And('user enters {string} as {int} body section heading', (value, position) => {
 })
 
 And('user clicks {string} button {int} in the WYSIWYG editor', (toolTip, position) => {
-    cy.get(`table[id*='field-article-body-value'] button[data-cke-tooltip-text*='${toolTip}']`).eq(position - 1).click()
+    cy.get(`table[id*='field-article-body-value'] button[data-cke-tooltip-text*='${toolTip}']`).eq(position - 1).click({ scrollBehavior: 'center' })
 
 });
 

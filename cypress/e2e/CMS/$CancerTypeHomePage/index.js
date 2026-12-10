@@ -319,7 +319,7 @@ And('the following cards have multiple spanish links that start with {string}', 
 });
 
 And('user clicks on title with url spanish path {string} site section plus {string}', (spPath, purl) => {
-    cy.get(`a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
 });
 
 And('user clicks on {string} link', (linkText) => {
