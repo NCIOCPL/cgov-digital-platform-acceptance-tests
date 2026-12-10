@@ -379,7 +379,7 @@ And('user confirms removal', () => {
 });
 
 And('user clicks on the title with url {string} from the list of content', (contentHref) => {
-    cy.get(`a[href*='${siteSection}/${contentHref}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href*='${siteSection}/${contentHref}-${randomStr}']`).click();
 });
 
 And('user clicks on {string} button item', (title) => {
@@ -514,7 +514,7 @@ And('user fills out the following fields', (dataTable) => {
 });
 
 And('user clicks on title with url {string} from the list of content', (contentHref) => {
-    cy.get(`a[href='${siteSection}/${contentHref}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${siteSection}/${contentHref}-${randomStr}']`).click();
 });
 
 And('user clicks on Edit page with url {string} from the list of content', (contentHref) => {
@@ -591,15 +591,15 @@ When('user confirms {string} action', (btnText) => {
 
 
 And('user clicks on title with url spanish path {string} site section plus {string}', (spPath, purl) => {
-    cy.get(`a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
 });
 
 And('user clicks on title with url spanish path {string} plus {string}', (spPath, purl) => {
-    cy.get(`a[href='${spPath}/${purl}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}/${purl}-${randomStr}']`).click();
 })
 
 And('user clicks on title with url spanish path {string} plus {string} plus {string}', (spPath, series, blog) => {
-    cy.get(`a[href='${spPath}/${series}-${randomStr}/${blog}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}/${series}-${randomStr}/${blog}-${randomStr}']`).click();
 })
 
 Given('user is navigating to the front end site with path {string}', (path) => {
