@@ -517,6 +517,11 @@ And('user clicks on title with url {string} from the list of content', (contentH
     cy.get(`td[headers='view-title-table-column'] a[href='${siteSection}/${contentHref}-${randomStr}']`).click();
 });
 
+// The Media list's title column is "name", not "title".
+And('user clicks on title with url {string} from the list of media', (mediaHref) => {
+    cy.get(`td[headers='view-name-table-column'] a[href='${siteSection}/${mediaHref}-${randomStr}']`).click();
+});
+
 And('user clicks on Edit page with url {string} from the list of content', (contentHref) => {
     cy.get(`a[href='${siteSection}/${contentHref}-${randomStr}']`).parent().parent().find("li[class*='edit']").click();
 });
