@@ -46,7 +46,7 @@ jobs:
         run: npm ci
       ## Run Cypress functional tests
       - name: Run tests
-        run: CYPRESS_baseUrl="$FRONT_END_BASE_URL/automation-installed" CYPRESS_front_end_base_url="$FRONT_END_BASE_URL/automation-installed" CYPRESS_ocpl_password='${{ secrets.ocpl_password }}' CYPRESS_admin_password='${{ secrets.admin_password }}' npm run cypress:acsf
+        run: TEST_SUITE="Front-end" CYPRESS_baseUrl="$FRONT_END_BASE_URL/automation-installed" CYPRESS_front_end_base_url="$FRONT_END_BASE_URL/automation-installed" CYPRESS_ocpl_password='${{ secrets.ocpl_password }}' CYPRESS_admin_password='${{ secrets.admin_password }}' npm run cypress:acsf
       ## Upload screenshots of failed tests
       - uses: actions/upload-artifact@v4
         name: Upload failed tests
@@ -57,7 +57,7 @@ jobs:
       ## Run Cypress CMS tests
       - name: Run CMS tests
         if: always()
-        run: CYPRESS_baseUrl="$BASE_URL" CYPRESS_front_end_base_url="$FRONT_END_BASE_URL" CYPRESS_admin_password='${{ secrets.admin_password }}' npm run cypress:cms
+        run: TEST_SUITE="CMS" CYPRESS_baseUrl="$BASE_URL" CYPRESS_front_end_base_url="$FRONT_END_BASE_URL" CYPRESS_admin_password='${{ secrets.admin_password }}' npm run cypress:cms
       ## Upload screenshots of failed tests
       - uses: actions/upload-artifact@v4
         name: Upload failed CMS tests
