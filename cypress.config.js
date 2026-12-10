@@ -41,19 +41,20 @@ module.exports = defineConfig({
           return sharedData[key] || null;
         }
       });
-      // Remove any trailing slashes or spaces from base URL.
-      // This runs before Cypress starts, but after overrides are applied.
+      // Allow cypress.env.json to set the CMS URL while preserving CLI and CI overrides.
+      const baseUrlSource = config.resolved?.baseUrl?.from;
+      if (config.env.baseUrl && (baseUrlSource === 'config' || baseUrlSource === 'default')) {
+        config.baseUrl = config.env.baseUrl;
+      }
       config.baseUrl = config.baseUrl.trim().replace(/\/+$/, '');
 
-      // If a front end base URL is set, remove trailing slashes and spaces.
-      // The Cypress object isn't available yet, so we use Node's process.env.
-      const front_end_base_url = process.env.CYPRESS_front_end_base_url;
-      if (front_end_base_url) {
-        process.env.CYPRESS_front_end_base_url = front_end_base_url.trim().replace(/\/+$/, '');
+      if (config.env.front_end_base_url) {
+        config.env.front_end_base_url = config.env.front_end_base_url.trim().replace(/\/+$/, '');
       }
 
       // Delegate further configuration to plugin initialization.
-      return require('./cypress/plugins/index.js')(on, config);
+      require('./cypress/plugins/index.js')(on, config);
+      return config;
     },
   },
 });

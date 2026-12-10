@@ -321,19 +321,21 @@ Then('{string} label is displayed {int} times', (contentType, num) => {
     cy.get(`.layout-region.layout-region-node-main label:contains('${contentType}')`).should('have.length', num)
 })
 
-//this needs to be pass, the iframe locators are the same.
+function getCitationField(num) {
+    return cy.get(`textarea[name="field_citation[${num - 1}][subform][field_citation_content][0][value]"]`)
+        .closest('.js-form-item');
+}
+
 And('user types {string} in the {int} citation body field', (value, num) => {
-    
-    cy.get('table[id*="field-citation-values"]').find('.ck-content[contenteditable=true]').eq(num-1).then(el => {
-        const editor = el[0].ckeditorInstance
-        editor.data.set(value)
-    });
-    
-})
+    getCitationField(num).find('.ck-editor__editable[contenteditable=true]')
+        .should('have.length', 1)
+        .its('0.ckeditorInstance').should('exist')
+        .then(editor => editor.setData(value));
+});
 
 And('user clicks on icon to add a link to {int} citation', (num) => {
-    cy.get("table[id*='field-citation-values'] button[data-cke-tooltip-text*='Link']").eq(num - 1).click()
-})
+    getCitationField(num).find('button[data-cke-tooltip-text^="Link"]').click();
+});
 
 And('user types {string} in the citation url field and saves it', (link) => {
     cy.get("div[class='ck ck-labeled-field-view__input-wrapper']").find('input[class*="form-linkit"]').focus().type(link)
@@ -373,11 +375,11 @@ And('user removes {string} section', (removeSection) => {
 });
 
 And('user confirms removal', () => {
-    cy.get(`li.confirm-remove.dropbutton-action input[value='Confirm removal']`).click({ force: true });
+    cy.get(`li.confirm-remove.dropbutton__item input[value='Confirm removal']`).click({ force: true });
 });
 
 And('user clicks on the title with url {string} from the list of content', (contentHref) => {
-    cy.get(`a[href*='${siteSection}/${contentHref}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href*='${siteSection}/${contentHref}-${randomStr}']`).click();
 });
 
 And('user clicks on {string} button item', (title) => {
@@ -413,11 +415,11 @@ Then('the page title is {string}', (title) => {
 });
 
 When('user clicks on {string} button to add translation', (addBtn) => {
-    cy.get(`li.add.dropbutton-action a:contains("${addBtn}")`).click({ force: true });
+    cy.get(`li.add.dropbutton__item a:contains("${addBtn}")`).click({ force: true });
 });
 
 When('user clicks on {string} button to edit translation', (editBtn) => {
-    cy.get(`li.edit.dropbutton-action a:contains("${editBtn}")`).eq(1).click({ force: true });
+    cy.get(`li.edit.dropbutton__item a:contains("${editBtn}")`).eq(1).click({ force: true });
 });
 
 
@@ -430,7 +432,7 @@ And('Related Resources section was translated as {string}', (relatedResources) =
 });
 
 And('dropdown to add link under related resources was translated to start with {string}', (dropDownText) => {
-    cy.get(`li[class*="-link dropbutton__item dropbutton-action"] input[value^='${dropDownText}']`).should('be.visible');
+    cy.get(`li[class*="-link dropbutton__item dropbutton"] input[value^='${dropDownText}']`).should('be.visible');
 });
 
 And('button to add citation was translated as {string}', (citationBtn) => {
@@ -512,7 +514,12 @@ And('user fills out the following fields', (dataTable) => {
 });
 
 And('user clicks on title with url {string} from the list of content', (contentHref) => {
-    cy.get(`a[href='${siteSection}/${contentHref}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${siteSection}/${contentHref}-${randomStr}']`).click();
+});
+
+// The Media list's title column is "name", not "title".
+And('user clicks on title with url {string} from the list of media', (mediaHref) => {
+    cy.get(`td[headers='view-name-table-column'] a[href='${siteSection}/${mediaHref}-${randomStr}']`).click();
 });
 
 And('user clicks on Edit page with url {string} from the list of content', (contentHref) => {
@@ -589,15 +596,15 @@ When('user confirms {string} action', (btnText) => {
 
 
 And('user clicks on title with url spanish path {string} site section plus {string}', (spPath, purl) => {
-    cy.get(`a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
 });
 
 And('user clicks on title with url spanish path {string} plus {string}', (spPath, purl) => {
-    cy.get(`a[href='${spPath}/${purl}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}/${purl}-${randomStr}']`).click();
 })
 
 And('user clicks on title with url spanish path {string} plus {string} plus {string}', (spPath, series, blog) => {
-    cy.get(`a[href='${spPath}/${series}-${randomStr}/${blog}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}/${series}-${randomStr}/${blog}-${randomStr}']`).click();
 })
 
 Given('user is navigating to the front end site with path {string}', (path) => {
