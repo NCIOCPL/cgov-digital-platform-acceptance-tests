@@ -38,6 +38,7 @@ Feature: Adding any necessary test resources
         And user uploads test "panoramic" image "panoramic_image.jpg"
         And system waits for file upload process
         Then user saves the content page
+        And the shared image "Automated Test Image" exists in the CMS
 
     Scenario: create a new NCIDS image
         Given user is navigating to "/user/login?show_login_fields=true"
@@ -75,8 +76,9 @@ Feature: Adding any necessary test resources
             | thumbnail_image.jpg   | ncids_promo_art_1x1  |
         And browser waits
         Then user saves the content page
+        And the shared image "NCIDS Image" exists in the CMS
 
-    Scenario: Create article and file to test related resources functionality
+    Scenario: Create an article to test related resources
         Given user is navigating to "/user/login?show_login_fields=true"
         When user enters credentials of "siteadmin"
         And user clicks "Log in" button
@@ -100,6 +102,13 @@ Feature: Adding any necessary test resources
         Then user saves the content page
         And user clicks on the tool bar status button "Review"
         And user clicks "Publish" button from Moderation sidebar
+        Then the CMS moderation state is "Published"
+
+    Scenario: Create a file to test related resources
+        Given user is navigating to "/user/login?show_login_fields=true"
+        When user enters credentials of "siteadmin"
+        And user clicks "Log in" button
+        Then user is logged in and the user name "siteadmin" is displayed in the toolbar
         When user clicks on "Content" tab
         And user clicks on "Media" sub tab
         And user clicks on "Add media" action button
@@ -118,6 +127,7 @@ Feature: Adding any necessary test resources
         And user clicks on Edit page with url "test-file" from the list of content
         And user selects "Published" from "Change to" dropdown
         Then user saves the content page
+        And the shared file "test-file" is published in the CMS
 
 
     Scenario: User is creating new Mini Landing page content type
@@ -146,4 +156,5 @@ Feature: Adding any necessary test resources
         Then user saves the content page
         And user clicks on the tool bar status button "Review"
         And user clicks "Publish" button from Moderation sidebar
+        Then the CMS moderation state is "Published"
 

@@ -1,6 +1,8 @@
 /// <reference types="Cypress" />
 import { And, Then, Given, When } from 'cypress-cucumber-preprocessor/steps';
 import { extractImgName } from "../../utils/extractImgName.js";
+import { cmsFixtureImageName } from "../../utils/cmsFixtureImageName.js";
+import { getBaseDirectory } from "../../utils/getBaseDirectory.js";
 
 
 const username = Cypress.env('admin_username');
@@ -71,6 +73,9 @@ When('user saves the content page', () => {
 
 And('user clicks on the tool bar status button {string}', (status) => {
     cy.get(`a[data-label='${status}']`).click();
+});
+Then('the CMS moderation state is {string}', (status) => {
+    cy.get(`a[data-label='${status}']`).should('be.visible');
 });
 And('user clicks {string} button from other actions', (action) => {
     cy.get(`a:contains('${action}')`).click();
@@ -245,6 +250,52 @@ And('user selects {string} item from the list', (title) => {
     cy.getIframeBody('iframe#entity_browser_iframe_cgov_content_browser').find(`td:contains(${title})`).parent().find('input').click({ force: true });
 });
 
+function selectRelatedResourceFixture({ entity, slug, title, listing, filter, picker }) {
+    const href = `${siteSection}/${slug}-${randomStr}`;
+    cy.request({ url: listing, qs: { [filter]: title } }).its('body').then((html) => {
+        const listingDocument = new DOMParser().parseFromString(html, 'text/html');
+        const links = listingDocument.querySelectorAll(`td > a[href="${href}"]`);
+        expect(links, `CMS title link for ${href}`).to.have.length(1);
+
+        const edit = links[0].closest('tr').querySelector(`a[href^="/${entity}/"][href*="/edit"]`);
+        const id = edit?.getAttribute('href').split('/')[2];
+        expect(id, `Drupal entity ID for ${href}`).to.match(/^\d+$/);
+
+        const checkbox = `input[name="entity_browser_select[${entity}:${id}]"]`;
+        cy.getIframeBody(picker).then(($body) => {
+            if ($body.find(checkbox).length) return;
+            cy.wrap($body).find(`input[name="${filter}"]`).clear().type(title);
+            cy.wrap($body).find('input[value="Apply"]').click();
+        });
+        cy.get(picker).should(($iframe) => {
+            expect($iframe[0].contentDocument?.querySelector(checkbox), `picker result for ${href}`).to.exist;
+        });
+        cy.getIframeBody(picker).find(checkbox).check();
+    });
+}
+
+And('user selects the related-resource article for this run', () => {
+    selectRelatedResourceFixture({
+        entity: 'node',
+        slug: 'article',
+        title: 'Article to test Related Resources',
+        listing: '/admin/content',
+        filter: 'title',
+        picker: 'iframe#entity_browser_iframe_cgov_content_browser',
+    });
+});
+
+And('user selects the related-resource file for this run', () => {
+    selectRelatedResourceFixture({
+        entity: 'media',
+        slug: 'test-file',
+        title: 'Test File for Related Resources',
+        listing: '/admin/content/media',
+        filter: 'name',
+        picker: 'iframe#entity_browser_iframe_cgov_media_browser',
+    });
+});
+
 And('user clicks on {string} button to select item', (selectContent) => {
     cy.getIframeBody('iframe#entity_browser_iframe_cgov_content_browser').find(`input[id='edit-submit'][value='${selectContent}']`).click({ force: true });
 });
@@ -365,20 +416,77 @@ And('user selects the {string} from the Contents dropdown', (item) => {
     cy.get(`.placeholder:contains("Contents")`).parent().find(`input[value="${item}"]`).click({ force: true });
 });
 
-And('user clicks on {string} in the NCIDS internal card', (title) => {
-    cy.get(`summary[aria-expanded="false"]:contains('${title}')`).click();
-});
-
-And('user removes {string} section', (removeSection) => {
-    cy.get('#edit-field-landing-contents-0-top-links-remove-button').click({ force: true });
-});
-
-And('user confirms removal', () => {
-    cy.get(`li.confirm-remove.dropbutton-action input[value='Confirm removal']`).click({ force: true });
-});
+function contentTitleLink(contentHref) {
+    const href = `${siteSection}/${contentHref}-${randomStr}`;
+    return cy.get(`td.views-field-title > a[href="${href}"]`).should('have.length', 1);
+}
 
 And('user clicks on the title with url {string} from the list of content', (contentHref) => {
-    cy.get(`a[href*='${siteSection}/${contentHref}-${randomStr}']`).click();
+    contentTitleLink(contentHref).click();
+});
+
+And('user selects {string} from Operations for content with URL {string}', (action, contentHref) => {
+    contentTitleLink(contentHref).closest('tr').find('ul.dropbutton')
+        .contains('a', action).click({ force: true });
+});
+
+const landingHeadingSelector = 'input[name^="field_landing_contents["][name$="[field_container_heading][0][value]"]';
+const landingHeadingName = /^field_landing_contents\[(\d+)\]\[subform\]\[field_container_heading\]\[0\]\[value\]$/;
+
+function landingHeadingField(heading) {
+    const matchingFields = ($fields) => $fields.filter((_, field) =>
+        landingHeadingName.test(field.name) && field.value === heading);
+
+    return cy.get(landingHeadingSelector)
+        .should(($fields) => expect(matchingFields($fields), `landing row heading "${heading}"`).to.have.length(1))
+        .then(($fields) => cy.wrap(matchingFields($fields)));
+}
+
+And('user sets the new NCIDS feature card row heading to {string}', (heading) => {
+    landingHeadingField('').type(heading);
+});
+
+function withNcidsFeatureCardRow(heading, callback) {
+    landingHeadingField(heading).invoke('attr', 'name').then((name) => {
+        const [, index] = name.match(landingHeadingName);
+        const prefix = `edit-field-landing-contents-${index}`;
+        cy.get(`[id^="${prefix}-top-paragraph-type-title"]`)
+            .should('contain.text', 'NCIDS Optional Heading 3 Feature Card Row')
+            .closest('tr')
+            .within(() => callback(prefix));
+    });
+}
+
+And('user selects {string} as the featured item in NCIDS row {string}', (title, heading) => {
+    withNcidsFeatureCardRow(heading, () => {
+        cy.contains('summary', 'Featured Item').click();
+        cy.contains('summary', 'Featured Item').closest('details')
+            .find('input[value="Select content"]').click();
+    });
+
+    const picker = 'iframe#entity_browser_iframe_cgov_content_browser';
+    const matchingCells = ($cells) => $cells.filter((_, cell) => cell.textContent.trim() === title);
+    cy.getIframeBody(picker).find('td.views-field-title')
+        .should(($cells) => expect(matchingCells($cells), `picker row titled "${title}"`).to.have.length(1))
+        .then(($cells) => cy.wrap(matchingCells($cells))).closest('tr')
+        .find('input[name^="entity_browser_select"]').check();
+    cy.getIframeBody(picker).find('input#edit-submit[value="Select content"]').click();
+
+    withNcidsFeatureCardRow(heading, () => {
+        cy.contains('summary', 'Featured Item').closest('details').contains(title).should('be.visible');
+    });
+});
+
+And('user removes the NCIDS feature card row headed {string}', (heading) => {
+    withNcidsFeatureCardRow(heading, (prefix) => {
+        cy.get(`[id^="${prefix}-top-links-remove-button"]`).click({ force: true });
+    });
+    cy.get('li.confirm-remove.dropbutton-action input[value="Confirm removal"]')
+        .should('have.length', 1).click({ force: true });
+    cy.get('body').should(($body) => {
+        const headings = $body.find(landingHeadingSelector).toArray();
+        expect(headings.some((field) => field.value === heading)).to.equal(false);
+    });
 });
 
 And('user clicks on {string} button item', (title) => {
@@ -489,26 +597,71 @@ And('date published was translated as {string}', (datePublished) => {
     cy.get('.cgdp-document-dates li strong').should('be.visible').and('include.text', datePublished);
 });
 
+const publishedCardHeading = '.cgdp-feature-card-row__heading';
+
+function waitForPublishedCardRow(heading, expected) {
+    const responseTimeout = Cypress.config('responseTimeout');
+    const commandTimeout = responseTimeout + Cypress.config('pageLoadTimeout');
+    cy.location('href').then({ timeout: commandTimeout }, (href) => {
+        const url = new URL(href);
+        const deadline = Date.now() + responseTimeout;
+        function checkPublishedPage() {
+            url.searchParams.set('cypressRevision', Date.now());
+            return cy.request({
+                url: url.href,
+                headers: { 'Cache-Control': 'no-cache' },
+            }).then({ timeout: commandTimeout }, ({ body }) => {
+                const page = new DOMParser().parseFromString(body, 'text/html');
+                const hasHeading = Array.from(page.querySelectorAll(publishedCardHeading))
+                    .some((element) => element.textContent.trim() === heading);
+                if (hasHeading === expected) return cy.visit(url.href);
+
+                const state = expected ? 'show' : 'remove';
+                expect(Date.now(), `time for the published page to ${state} "${heading}"`).to.be.lessThan(deadline);
+                return cy.wait(1000, { log: false }).then({ timeout: commandTimeout }, checkPublishedPage);
+            });
+        }
+        return checkPublishedPage();
+    });
+}
+
+Then('the published NCIDS feature card row is headed {string}', (heading) => {
+    waitForPublishedCardRow(heading, true);
+    cy.contains(publishedCardHeading, heading).should('have.text', heading)
+        .and('be.visible').closest('.cgdp-feature-card-row').as('featuredCardRow');
+});
+
+Then('the published NCIDS feature card row headed {string} is absent', (heading) => {
+    waitForPublishedCardRow(heading, false);
+    cy.contains(publishedCardHeading, heading).should('not.exist');
+});
+
 And('the Card Title has a link {string} with href {string}', (linkText, linkHref) => {
     const date = new Date();
     const currYear = date.getFullYear();
     if (linkHref.includes("{YEAR}")) {
         linkHref = linkHref.replaceAll("{YEAR}", currYear);
     }
-    cy.get(`.cgdp-feature-card-row a[href*="${linkHref}"] .nci-card__title:contains('${linkText}')`).should('be.visible');
+    const href = `${getBaseDirectory()}${linkHref}-${randomStr}`;
+    cy.get('@featuredCardRow').find(`a[href="${href}"] .nci-card__title`)
+        .should(($title) => expect($title.text().trim()).to.equal(linkText))
+        .and('be.visible');
 });
 
 And('feature card description reads {string}', (description) => {
-    cy.get(`.cgdp-feature-card-row .nci-card__body p:contains('${description}')`).should('be.visible');
+    cy.get('@featuredCardRow').find('.nci-card__body p')
+        .should(($description) => expect($description.text().trim()).to.equal(description))
+        .and('be.visible');
 });
 
 Then('the promo image is matching the earlier selected image', () => {
     cy.task('getSharedValue', 'featuredPromoImgSrc').then((promoImgSrc) => {
+        expect(promoImgSrc, 'promotional image selected on the source page').to.be.a('string').and.not.be.empty;
         const expectedSrc = promoImgSrc.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '');
         const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '');
 
-        cy.get('.cgdp-feature-card-row .nci-card img').then($el => {
-            const source = $el[0].getAttribute('src');
+        cy.get('@featuredCardRow').find('.nci-card img').should('have.length', 1).and('be.visible')
+            .should('have.attr', 'src').then((source) => {
             const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '');
             expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''));
         });
@@ -519,6 +672,9 @@ And('user fills out the following fields', (dataTable) => {
     for (let { fieldLabel, value, field_name } of dataTable.hashes()) {
         if (fieldLabel === 'Pretty URL') {
             value = `${value}-${randomStr}`;
+        }
+        if (fieldLabel === 'Name') {
+            value = cmsFixtureImageName(value);
         }
         cy.get(`input[name^='${field_name}']`).as('inputField').parent().find('label').should('include.text', fieldLabel);
         cy.get('@inputField').type(value);

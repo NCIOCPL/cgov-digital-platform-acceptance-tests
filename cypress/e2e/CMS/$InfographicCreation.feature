@@ -246,7 +246,7 @@ Feature: As a cms user I want to be able to create an Infographic media content 
             | Heading    | 3 Feature Card Row | field_landing_contents[0][subform][field_container_heading][0][value] |
         And user clicks on "Featured Item" in 1 "NCIDS Card Internal" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user clicks on "Add NCIDS Card Multimedia" button item

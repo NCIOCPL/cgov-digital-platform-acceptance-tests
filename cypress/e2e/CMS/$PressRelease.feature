@@ -135,26 +135,19 @@ Feature: As a cms user I want to be able to create Press Release content type to
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
         And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" from the Contents dropdown
-        And user fills out the following fields
-            | fieldLabel | value              | field_name                                                            |
-            | Heading    | 3 Feature Card Row | field_landing_contents[0][subform][field_container_heading][0][value] |
-        And user clicks on "Featured Item" in the NCIDS internal card
-        And browser waits
-        And user clicks on "Select content" button item
-        And browser waits
-        And user selects "Automated Test Press Release Edited" item from main page content
-        And user clicks on "Select content" button to select item
-        And browser waits
-        And "Automated Test Press Release Edited" had been selected
+        And user sets the new NCIDS feature card row heading to "Press Release Feature Cards"
+        And user selects "Automated Test Press Release Edited" as the featured item in NCIDS row "Press Release Feature Cards"
         Then user saves the content page
         And user clicks on the tool bar status button "Editing"
         And user selects "Submit for Review" from workflow actions
         And user clicks on the tool bar status button "Post-Publication Review"
         And user selects "Publish" from workflow actions
+        Then the CMS moderation state is "Published"
 
     Scenario: Verify promo image and card titles in mini landing page
         Given user is navigating to the front end site with path site section plus "mini-landing-page-test-promo"
         Then page title is "Test Resource Mini Landing Page"
+        And the published NCIDS feature card row is headed "Press Release Feature Cards"
         And the promo image is matching the earlier selected image
         And the Card Title has a link "Automated Test Press Release - Card Title Edited" with href "/about-cancer/understanding/press-release-edited"
         And feature card description reads "Automated Test Press Release - Feature Card Desc Edited"
@@ -169,14 +162,15 @@ Feature: As a cms user I want to be able to create Press Release content type to
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user removes "NCIDS Optional Heading 3 Feature Card Row" section
-        And user confirms removal
-        And browser waits
+        And user removes the NCIDS feature card row headed "Press Release Feature Cards"
         Then user saves the content page
         And user clicks on the tool bar status button "Editing"
         And user selects "Submit for Review" from workflow actions
         And user clicks on the tool bar status button "Post-Publication Review"
         And user selects "Publish" from workflow actions
+        Then the CMS moderation state is "Published"
+        When user is navigating to the front end site with path site section plus "mini-landing-page-test-promo"
+        Then the published NCIDS feature card row headed "Press Release Feature Cards" is absent
 
 
     # translation of press release

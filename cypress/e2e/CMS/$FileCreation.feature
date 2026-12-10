@@ -420,7 +420,7 @@ Feature: As a content owner I want to be able to upload different file types to 
         And user selects "NCIDS Title, Description, and Date" from 1 list style dropdown
         And user clicks on "Link" in 1 "Internal Link" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user selects "Add Media Link" from 1 item list dropdown

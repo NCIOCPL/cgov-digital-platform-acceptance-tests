@@ -129,7 +129,7 @@ Feature: As a cms user I want to be able to create cancer center content type to
         Then "Internal Link" section appears
         And user clicks on "Link" button to link to a resource
         And user clicks on "Select content" to choose a resource to link
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And "Article to test Related Resources" had been selected
         And user clicks on dropdown button toggle to view all Related Resources types
@@ -144,8 +144,7 @@ Feature: As a cms user I want to be able to create cancer center content type to
         Then "Media Link" section appears
         And user clicks on "Link" button to link to a media
         And user clicks on "Select media" to choose a resource to link
-        And user enters "Test File for Related Resources" into media title search box and clicks "Apply"
-        And user selects "Test File for Related Resources" item from the media list
+        And user selects the related-resource file for this run
         And user clicks on "Select media" button to select media
         And browser waits
         And "Test File for Related Resources" had been selected
@@ -237,26 +236,19 @@ Feature: As a cms user I want to be able to create cancer center content type to
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
         And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" from the Contents dropdown
-        And user fills out the following fields
-            | fieldLabel | value              | field_name                                                            |
-            | Heading    | 3 Feature Card Row | field_landing_contents[0][subform][field_container_heading][0][value] |
-        And user clicks on "Featured Item" in the NCIDS internal card
-        And browser waits
-        And user clicks on "Select content" button item
-        And browser waits
-        And user selects "Automated Test Cancer Center" item from main page content
-        And user clicks on "Select content" button to select item
-        And browser waits
-        And "Automated Test Cancer Center" had been selected
+        And user sets the new NCIDS feature card row heading to "Cancer Center Feature Cards"
+        And user selects "Automated Test Cancer Center" as the featured item in NCIDS row "Cancer Center Feature Cards"
         Then user saves the content page
         And user clicks on the tool bar status button "Editing"
         And user selects "Submit for Review" from workflow actions
         And user clicks on the tool bar status button "Post-Publication Review"
         And user selects "Publish" from workflow actions
+        Then the CMS moderation state is "Published"
 
     Scenario: Verify card titles and feature card description in mini landing page
         Given user is navigating to the front end site with path site section plus "mini-landing-page-test-promo"
         Then page title is "Test Resource Mini Landing Page"
+        And the published NCIDS feature card row is headed "Cancer Center Feature Cards"
         And the Card Title has a link "Test Card Title Edited" with href "/about-cancer/understanding/cancer-center-edited"
         And feature card description reads "Test Feature Card Description Edited"
 
@@ -270,14 +262,15 @@ Feature: As a cms user I want to be able to create cancer center content type to
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user removes "NCIDS Optional Heading 3 Feature Card Row" section
-        And user confirms removal
-        And browser waits
+        And user removes the NCIDS feature card row headed "Cancer Center Feature Cards"
         Then user saves the content page
         And user clicks on the tool bar status button "Editing"
         And user selects "Submit for Review" from workflow actions
         And user clicks on the tool bar status button "Post-Publication Review"
         And user selects "Publish" from workflow actions
+        Then the CMS moderation state is "Published"
+        When user is navigating to the front end site with path site section plus "mini-landing-page-test-promo"
+        Then the published NCIDS feature card row headed "Cancer Center Feature Cards" is absent
 
 
 

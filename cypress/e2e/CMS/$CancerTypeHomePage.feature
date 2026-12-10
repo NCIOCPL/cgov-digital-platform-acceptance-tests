@@ -70,7 +70,7 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on "Link" link in the Internal Link text area
         And browser waits
         And user clicks on "Select content" button from "Internal Link" text area
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And browser waits
         And user clicks on "Select content" button to select item
         And browser waits
@@ -84,7 +84,7 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And browser waits
         And user clicks on "Link" link in the "External Link" text area
         And user clicks on "Select media" to choose a resource to link
-        And user selects "Test File for Related Resources" item from the media list
+        And user selects the related-resource file for this run
         And browser waits
         And user clicks on "Select media" button to select item
         And user fills out the following fields
@@ -113,7 +113,7 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And browser waits
         And user clicks on "Featured Content" link in the "CTHP Internal Feature Card" text area
         And user clicks on "Select content" button from "CTHP Internal Feature Card" text area
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And user fills out the following fields
             | fieldLabel                | value                             | field_name                                                    |
@@ -176,7 +176,7 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on "Link" link in the Internal Link text area
         And browser waits
         And user clicks on "Select content" button from "Internal Link" text area
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits for 5000
         Then user saves the content page
@@ -322,26 +322,19 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
         And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" from the Contents dropdown
-        And user fills out the following fields
-            | fieldLabel | value              | field_name                                                            |
-            | Heading    | 3 Feature Card Row | field_landing_contents[0][subform][field_container_heading][0][value] |
-        And user clicks on "Featured Item" in the NCIDS internal card
-        And browser waits
-        And user clicks on "Select content" button item
-        And browser waits
-        And user selects "Automated Test Cancer Type Homepage Patient" item from main page content
-        And user clicks on "Select content" button to select item
-        And browser waits
-        And "Automated Test Cancer Type Homepage Patient" had been selected
+        And user sets the new NCIDS feature card row heading to "Patient Homepage Feature Cards"
+        And user selects "Automated Test Cancer Type Homepage Patient" as the featured item in NCIDS row "Patient Homepage Feature Cards"
         Then user saves the content page
         And user clicks on the tool bar status button "Editing"
         And user selects "Submit for Review" from workflow actions
         And user clicks on the tool bar status button "Post-Publication Review"
         And user selects "Publish" from workflow actions
+        Then the CMS moderation state is "Published"
 
     Scenario: Verify promo image and card titles in mini landing page
         Given user is navigating to the front end site with path site section plus "mini-landing-page-test-promo"
         Then page title is "Test Resource Mini Landing Page"
+        And the published NCIDS feature card row is headed "Patient Homepage Feature Cards"
         Then the promo image is matching the earlier selected image
         And the Card Title has a link "Automated Test Cancer Type Homepage - Card Title" with href "/about-cancer/understanding/cancer-type-homepage-edited"
         And feature card description reads "Automated Test Cancer Type Homepage - Feature Card Desc"
@@ -356,14 +349,15 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user removes "NCIDS Optional Heading 3 Feature Card Row" section
-        And user confirms removal
-        And browser waits
+        And user removes the NCIDS feature card row headed "Patient Homepage Feature Cards"
         Then user saves the content page
         And user clicks on the tool bar status button "Editing"
         And user selects "Submit for Review" from workflow actions
         And user clicks on the tool bar status button "Post-Publication Review"
         And user selects "Publish" from workflow actions
+        Then the CMS moderation state is "Published"
+        When user is navigating to the front end site with path site section plus "mini-landing-page-test-promo"
+        Then the published NCIDS feature card row headed "Patient Homepage Feature Cards" is absent
 
     Scenario: Add a translation
         Given user is navigating to "/user/login?show_login_fields=true"
@@ -554,7 +548,7 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on "Link" link in the Internal Link text area
         And browser waits
         And user clicks on "Select content" button from "Internal Link" text area
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user selects "Add External Link" from "View More Information" dropdown
@@ -568,7 +562,7 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on "Link" link in the Media Link text area
         And user clicks on "Select media" to choose a resource to link
         And browser waits
-        And user selects "Test File for Related Resources" item from the media list
+        And user selects the related-resource file for this run
         And browser waits
         And user clicks on "Select media" button to select item
         And browser waits
@@ -598,7 +592,7 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And browser waits
         And user clicks on "Select content" button from "CTHP Internal Feature Card" text area
         And browser waits
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user fills out the following fields
@@ -660,7 +654,7 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on "Link" link in the Internal Link text area
         And browser waits
         And user clicks on "Select content" button from "Internal Link" text area
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         Then user saves the content page
@@ -827,26 +821,19 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
         And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" from the Contents dropdown
-        And user fills out the following fields
-            | fieldLabel | value              | field_name                                                            |
-            | Heading    | 3 Feature Card Row | field_landing_contents[0][subform][field_container_heading][0][value] |
-        And user clicks on "Featured Item" in the NCIDS internal card
-        And browser waits
-        And user clicks on "Select content" button item
-        And browser waits
-        And user selects "Automated Test Cancer Type Homepage HP" item from main page content
-        And user clicks on "Select content" button to select item
-        And browser waits
-        And "Automated Test Cancer Type Homepage HP" had been selected
+        And user sets the new NCIDS feature card row heading to "Health Professional Homepage Feature Cards"
+        And user selects "Automated Test Cancer Type Homepage HP" as the featured item in NCIDS row "Health Professional Homepage Feature Cards"
         Then user saves the content page
         And user clicks on the tool bar status button "Editing"
         And user selects "Submit for Review" from workflow actions
         And user clicks on the tool bar status button "Post-Publication Review"
         And user selects "Publish" from workflow actions
+        Then the CMS moderation state is "Published"
 
     Scenario: Verify promo image and card titles in mini landing page
         Given user is navigating to the front end site with path site section plus "mini-landing-page-test-promo"
         Then page title is "Test Resource Mini Landing Page"
+        And the published NCIDS feature card row is headed "Health Professional Homepage Feature Cards"
         Then the promo image is matching the earlier selected image
         And the Card Title has a link "Automated Test Cancer Type Homepage HP - Card Title" with href "/about-cancer/understanding/cancer-type-homepage-hp-edited"
         And feature card description reads "Automated Test Cancer Type Homepage HP - Feature Card Desc"
@@ -861,14 +848,15 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user removes "NCIDS Optional Heading 3 Feature Card Row" section
-        And user confirms removal
-        And browser waits
+        And user removes the NCIDS feature card row headed "Health Professional Homepage Feature Cards"
         Then user saves the content page
         And user clicks on the tool bar status button "Editing"
         And user selects "Submit for Review" from workflow actions
         And user clicks on the tool bar status button "Post-Publication Review"
         And user selects "Publish" from workflow actions
+        Then the CMS moderation state is "Published"
+        When user is navigating to the front end site with path site section plus "mini-landing-page-test-promo"
+        Then the published NCIDS feature card row headed "Health Professional Homepage Feature Cards" is absent
 
     Scenario: Add a translation to Cancer Type Homepage HP content
         Given user is navigating to "/user/login?show_login_fields=true"

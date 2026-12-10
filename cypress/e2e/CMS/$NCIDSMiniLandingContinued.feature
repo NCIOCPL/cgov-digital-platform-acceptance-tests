@@ -28,7 +28,7 @@ Feature: NCIDS Mini Landing Page Test Creation of Content continued
         And browser waits
         And user clicks on "Featured Item" in 1 "NCIDS Card Internal" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user selects "Add NCIDS 2 Column Layout" from "Contents" dropdown
@@ -68,8 +68,7 @@ Feature: NCIDS Mini Landing Page Test Creation of Content continued
         And user selects "Add NCIDS Card Multimedia" to add to column Right Content
         And user clicks on "Featured Media" in 1 "NCIDS Card Multimedia" section
         And user clicks on "Select media" button item
-        And user enters "Test File for Related Resources" into media title search box and clicks "Apply"
-        And user selects "Test File for Related Resources" item from the media list
+        And user selects the related-resource file for this run
         And user clicks on "Select media" button to select media
         And browser waits
         And user fills out the following fields
@@ -130,7 +129,7 @@ Feature: NCIDS Mini Landing Page Test Creation of Content continued
         And browser waits
         And user clicks on "Link" in 1 "Wide Guide Card" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user selects "Add NCIDS Link Button External" to add to WGC

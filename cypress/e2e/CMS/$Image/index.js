@@ -1,5 +1,6 @@
 /// <reference types="Cypress" />
 import { And } from 'cypress-cucumber-preprocessor/steps';
+import { cmsFixtureImageName } from '../../../utils/cmsFixtureImageName.js';
 
 And('user clicks on Image content type', () => {
     cy.get("dl.admin-list a[href='/media/add/cgov_image']").click();
@@ -43,13 +44,13 @@ And('user sets the following crops', (dataTable) => {
 });
 
 And('user selects {string} option from Operations dropdown for media with title {string}', (translate, title) => {
-    cy.get(`td:contains('${title}')`).siblings('td').find(`ul.dropbutton >li> a:contains("${translate}")`).click({ force: true });
+    cy.get(`td:contains('${cmsFixtureImageName(title)}')`).siblings('td').find(`ul.dropbutton >li> a:contains("${translate}")`).click({ force: true });
 });
 
 And('user selects {string} Lead Image from the list of images', (image) => {
     cy.get('summary:contains("Lead Image")').click()
     cy.get('input[name="field_image_article_entity_browser_entity_browser"]').click({ force: true })
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-name").type(image);
+    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-name").type(cmsFixtureImageName(image));
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-submit-cgov-image-media-browser").click();
     cy.wait(2000)
     cy.getIframeBody('iframe#entity_browser_iframe_cgov_image_browser').find("input[type=checkbox]").eq(0).check()
@@ -82,7 +83,7 @@ And('user selects {int} item from the media list', (num) => {
 And('user selects {string} as Promotional Image from the list of images', (image) => {
     cy.get('summary:contains("Promotional Image")').parent().click()
     cy.get('input[name="field_image_promotional_entity_browser_entity_browser"]').click({ force: true })
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-name").type(image);
+    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-name").type(cmsFixtureImageName(image));
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-submit-cgov-image-media-browser").click();
     cy.wait(2000)
     cy.getIframeBody('iframe#entity_browser_iframe_cgov_image_browser').find("input[type=checkbox]").eq(0).check()
@@ -127,7 +128,7 @@ And('{string} button is displayed', (enlarge) => {
 });
 
 Then('feature card image is displaying {string}', (image) => {
-    cy.get('.cgdp-feature-card-row .nci-card img').should('have.attr','src').then((attrSrc) => {
+    cy.get('@featuredCardRow').find('.nci-card img').should('have.attr','src').then((attrSrc) => {
         expect(attrSrc).to.include(image);
     })
 });

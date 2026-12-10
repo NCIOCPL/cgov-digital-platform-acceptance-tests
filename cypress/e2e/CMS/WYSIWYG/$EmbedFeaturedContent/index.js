@@ -1,5 +1,6 @@
 /// <reference types="Cypress" />
 import { And, Given } from 'cypress-cucumber-preprocessor/steps';
+import { cmsFixtureImageName } from '../../../../utils/cmsFixtureImageName.js';
 import { extractImgName } from "../../../../utils/extractImgName.js";
 
 const siteSection = Cypress.env('test_site_section');
@@ -31,7 +32,7 @@ And('{int} description reads {string}', (contentText) => {
 And('user selects {string} Promotional Image from the list of images for featured content article', (image) => {
     cy.get('summary:contains("Promotional Image")').first().click()
     cy.get('input[name*="image_promotional_entity_browser_entity_browser"]').click({ force: true });
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-name").type(image);
+    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-name").type(cmsFixtureImageName(image));
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-submit-cgov-image-media-browser").click();
     cy.wait(2000)
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[type='checkbox']").eq(0).check();
@@ -49,7 +50,7 @@ And('user selects {string} Lead Image from the list of images', (image) => {
     cy.get('summary:contains("Lead Image")').click();
     cy.wait(1000);
     cy.get('input[name="field_image_article_entity_browser_entity_browser"]').click()
-     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-name").type(image);
+     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-name").type(cmsFixtureImageName(image));
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-submit-cgov-image-media-browser").click();
     cy.wait(2000)
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[type='checkbox']").eq(0).check();

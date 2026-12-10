@@ -1,6 +1,7 @@
 /// <reference types="Cypress" />
 
 import { And, Then, When } from 'cypress-cucumber-preprocessor/steps';
+import { cmsFixtureImageName } from '../../../utils/cmsFixtureImageName.js';
 
 
 import { getBaseDirectory } from '../../../utils';
@@ -55,7 +56,7 @@ And('user selects {string} as promo image for {int} feature card', (name, index)
     cy.get(`summary[aria-controls*="edit-field-override-image-promotional"]`).eq(index - 1).click();
     cy.wait(500);
     cy.get('input[name*="override_image_promotional_entity_browser"]').eq(index - 1).click()
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find('input#edit-name').type(name)
+    cy.getIframeBody('iframe.entity-browser-modal-iframe').find('input#edit-name').type(cmsFixtureImageName(name))
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find('input[id*="edit-submit-cgov-image-media-browser"]').click()
     cy.wait(1500)
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input.form-checkbox").eq(0).click()
@@ -168,10 +169,10 @@ And('user selects {string} from the list of media', (titleVideo) => {
 })
 
 And('user selects {string} from the list of images', (titleVideo) => {
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[name='name']").type(titleVideo)
+    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[name='name']").type(cmsFixtureImageName(titleVideo))
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-submit-cgov-image-media-browser']").click()
     cy.wait(1500)
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find(`td:contains(${titleVideo})`).parent().find('input').eq(0).click({ foce: true })
+    cy.getIframeBody('iframe.entity-browser-modal-iframe').find(`td:contains(${cmsFixtureImageName(titleVideo)})`).parent().find('input').eq(0).click({ foce: true })
     cy.wait(1500)
 })
 

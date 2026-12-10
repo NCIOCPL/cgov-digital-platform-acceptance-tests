@@ -32,7 +32,7 @@ Feature: Home And Landing Page Test Creation of Content
         And user clicks on "Link" link in the "NCIDS Link Button Internal" text area
         And user clicks on Select content button item
         And browser waits
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user clicks on "Add NCIDS Link Button External" from "Call to Action Strip" area
@@ -74,14 +74,14 @@ Feature: Home And Landing Page Test Creation of Content
         And user clicks on "Add NCIDS Link Button Internal" from "Links for Guide Card Buttons" area
         And user clicks on "Link" link in the "NCIDS Link Button Internal" text area
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user adds another "internal" link for 1 guide card
         And browser waits
         And user clicks on "Link" link in the "NCIDS Link Button Internal" text area
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user fills out the following fields
@@ -117,14 +117,13 @@ Feature: Home And Landing Page Test Creation of Content
             | Heading    | 3 Feature Card Row | field_landing_contents[2][subform][field_container_heading][0][value] |
         And user clicks on "Featured Item" in 1 "NCIDS Card Internal" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user clicks on "Add NCIDS Card Multimedia" button item
         And user clicks on "Featured Media" in 1 "NCIDS Card Multimedia" section
         And user clicks on "Select media" button item
-        And user enters "Test File for Related Resources" into media title search box and clicks "Apply"
-        And user selects "Test File for Related Resources" item from the media list
+        And user selects the related-resource file for this run
         And user clicks on "Select media" button to select media
         And browser waits
         And user fills out the following fields
@@ -181,7 +180,7 @@ Feature: Home And Landing Page Test Creation of Content
         And user selects "Image Right" image position for 2 block
         And user clicks on "Featured Item" in 1 "NCIDS Promo Block Internal" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user fills out the following fields
@@ -194,7 +193,7 @@ Feature: Home And Landing Page Test Creation of Content
         And user selects "No Image" image position for 3 block
         And user clicks on "Featured Item" in 2 "NCIDS Promo Block Internal" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user fills out the following fields
@@ -221,13 +220,13 @@ Feature: Home And Landing Page Test Creation of Content
             | Heading    | 3 Guide Card row 1       | field_landing_contents[6][subform][field_guide_cards][0][subform][field_container_heading][0][value] |
         And user clicks on "Link" link in the "NCIDS Link Button Internal" text area
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user adds another "internal" link for 1 guide card
         And user clicks on "Link" link in the "NCIDS Link Button Internal" text area
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user fills out the following fields
@@ -239,7 +238,7 @@ Feature: Home And Landing Page Test Creation of Content
             | Heading    | 3 Guide Card row 2 | field_landing_contents[6][subform][field_guide_cards][1][subform][field_container_heading][0][value] |
         And user clicks on "Link" link in the "NCIDS Link Button Internal" text area
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user adds another "external" link for 2 guide card
@@ -253,7 +252,7 @@ Feature: Home And Landing Page Test Creation of Content
             | Heading    | 3 Guide Card row 3 | field_landing_contents[6][subform][field_guide_cards][2][subform][field_container_heading][0][value] |
         And user clicks on "Link" link in the "NCIDS Link Button Internal" text area
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user adds another "external" link for 3 guide card
@@ -286,7 +285,7 @@ Feature: Home And Landing Page Test Creation of Content
         And browser waits
         And user clicks on "View More Link" link in the "NCIDS Dynamic List" text area
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user enters '<div class="usa-section" data-eddl-landing-row><h2 class="nci-heading-h3 nci-heading--label">Media Resources</h2><ul class="usa-list--unstyled rightrail__list-links"><li><a href="/news-events/media-resources" class="usa-link font-serif-lg text-bold" data-eddl-landing-rawhtmldata-eddl-landing-rawhtml-title="Media Resources" data-eddl-landing-rawhtml-component-variant="NewsEventsRightRail" data-eddl-landing-rawhtml-link-type="Internal" data-eddl-landing-rawhtml-link-area="Text" >Resources &amp; Contacts</a></li></ul></div>' in Raw HTML Content under Secondary Contents

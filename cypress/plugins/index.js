@@ -12,12 +12,26 @@
 // the project's config changing)
 const cucumber = require('cypress-cucumber-preprocessor').default;
 const { rmdir } = require('fs')
+const { resolve } = require('node:path');
 
 module.exports = (on, config) => {
   // `on` is used to hook into various events Cypress emits
   // `config` is the resolved Cypress config
   on('file:preprocessor', cucumber())
+  const browserLog = process.env.CMS_CROP_BROWSER_LOG;
+  if (browserLog) {
+    on('before:browser:launch', (browser, launchOptions) => {
+      if (browser.name === 'chrome') {
+        launchOptions.args.push('--enable-logging', '--log-level=0', `--log-file=${resolve(browserLog)}`);
+      }
+      return launchOptions;
+    });
+  }
   on('task', {
+    logCmsCropDiagnostics(diagnostics) {
+        console.error('CMS image crop diagnostics:', JSON.stringify(diagnostics, null, 2));
+        return null;
+    },
     deleteFolder(folderName) {
         return new Promise((resolve, reject) => {
             rmdir(folderName, { maxRetries: 10, recursive: true }, (err) => {

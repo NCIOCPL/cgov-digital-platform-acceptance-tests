@@ -1,5 +1,6 @@
 /// <reference types="Cypress" />
 import { And } from 'cypress-cucumber-preprocessor/steps';
+import { cmsFixtureImageName } from '../../../utils/cmsFixtureImageName.js';
 
 And('user clicks on {string} to a title section', (buttonLable) => {
     cy.get('#edit-field-title-add-more').contains(buttonLable).click({ force: true })
@@ -9,7 +10,7 @@ And('user clicks on {string} to a title section', (buttonLable) => {
 And('user selects Biography Image {string} from the list of images', (name) => {
     cy.get('summary:contains("Biography Image")').click();
     cy.get('input[value="Select Image"]').click({ force: true });
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-name']").type(name);
+    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-name']").type(cmsFixtureImageName(name));
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-submit-cgov-image-media-browser']").click();
     cy.wait(1500)
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input.form-checkbox").eq(0).click();

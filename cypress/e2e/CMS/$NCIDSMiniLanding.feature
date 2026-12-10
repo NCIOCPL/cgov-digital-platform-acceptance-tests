@@ -70,14 +70,13 @@ Feature: NCIDS Mini Landing Page Test Creation of Content
             | Heading    | 3 Feature Card Row | field_landing_contents[2][subform][field_container_heading][0][value] |
         And user clicks on "Featured Item" in 1 "NCIDS Card Internal" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user clicks on "Add NCIDS Card Multimedia" button item
         And user clicks on "Featured Media" in 1 "NCIDS Card Multimedia" section
         And user clicks on "Select media" button item
-        And user enters "Test File for Related Resources" into media title search box and clicks "Apply"
-        And user selects "Test File for Related Resources" item from the media list
+        And user selects the related-resource file for this run
         And user clicks on "Select media" button to select media
         And browser waits
         And user fills out the following fields
@@ -112,7 +111,7 @@ Feature: NCIDS Mini Landing Page Test Creation of Content
         And user selects "NCIDS Title and Description" from 1 list style dropdown
         And user clicks on "Link" in 1 "Internal Link" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user selects "Add External Link" from 1 item list dropdown
@@ -123,8 +122,7 @@ Feature: NCIDS Mini Landing Page Test Creation of Content
         And user selects "Add Media Link" from 1 item list dropdown
         And user clicks on "Link" button to link to a media
         And user clicks on "Select media" to choose a resource to link
-        And user enters "Test File for Related Resources" into media title search box and clicks "Apply"
-        And user selects "Test File for Related Resources" item from the media list
+        And user selects the related-resource file for this run
         And user clicks on "Select media" button to select media
         And browser waits
         And user fills out the following fields
@@ -151,7 +149,7 @@ Feature: NCIDS Mini Landing Page Test Creation of Content
         And user selects "NCIDS Title, Description, and Image" from 2 list style dropdown
         And user clicks on "Link" in 1 "Internal Link" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user selects "Add External Link" from 2 item list dropdown
@@ -162,8 +160,7 @@ Feature: NCIDS Mini Landing Page Test Creation of Content
         And user selects "Add Media Link" from 2 item list dropdown
         And user clicks on "Link" button to link to a media
         And user clicks on "Select media" to choose a resource to link
-        And user enters "Test File for Related Resources" into media title search box and clicks "Apply"
-        And user selects "Test File for Related Resources" item from the media list
+        And user selects the related-resource file for this run
         And user clicks on "Select media" button to select media
         And browser waits
         And user fills out the following fields
@@ -189,14 +186,13 @@ Feature: NCIDS Mini Landing Page Test Creation of Content
             | Heading    | Flag Card Group | field_landing_contents[5][subform][field_container_heading][0][value] |
         And user clicks on "Featured Item" in 1 "NCIDS Card Internal" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user clicks on "Add NCIDS Card Multimedia" button item
         And user clicks on "Featured Media" in 1 "NCIDS Card Multimedia" section
         And user clicks on "Select media" button item
-        And user enters "Test File for Related Resources" into media title search box and clicks "Apply"
-        And user selects "Test File for Related Resources" item from the media list
+        And user selects the related-resource file for this run
         And user clicks on "Select media" button to select media
         And browser waits
         And user fills out the following fields
@@ -231,14 +227,13 @@ Feature: NCIDS Mini Landing Page Test Creation of Content
             | Heading    | Imageless Card Group | field_landing_contents[6][subform][field_container_heading][0][value] |
         And user clicks on "Featured Item" in 1 "NCIDS NCIDS Imageless Card Internal" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user clicks on "Add NCIDS Imageless Card Multimedia" button item
         And user clicks on "Featured Media" in 1 "NCIDS Imageless Card Multimedia" section
         And user clicks on "Select media" button item
-        And user enters "Test File for Related Resources" into media title search box and clicks "Apply"
-        And user selects "Test File for Related Resources" item from the media list
+        And user selects the related-resource file for this run
         And user clicks on "Select media" button to select media
         And browser waits
         And user fills out the following fields
@@ -451,7 +446,7 @@ Feature: NCIDS Mini Landing Page Test Creation of Content
             | Heading    | Flag Card Group | field_landing_contents[8][subform][field_container_heading][0][value] |
         And user clicks on "Featured Item" in 1 "NCIDS Card Internal" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits for 5000
         And user clicks on 2 "Add NCIDS Card External" button item
@@ -496,7 +491,7 @@ Feature: NCIDS Mini Landing Page Test Creation of Content
         And user selects "NCIDS Title, Description, and Date" from 3 list style dropdown
         And user clicks on "Link" in 1 "Internal Link" section
         And user clicks on Select content button item
-        And user selects "Article to test Related Resources" item from the list
+        And user selects the related-resource article for this run
         And user clicks on "Select content" button to select item
         And browser waits
         And user selects "Add External Link" from 3 item list dropdown
@@ -507,8 +502,7 @@ Feature: NCIDS Mini Landing Page Test Creation of Content
         And user selects "Add Media Link" from 3 item list dropdown
         And user clicks on "Link" button to link to a media
         And user clicks on "Select media" to choose a resource to link
-        And user enters "Test File for Related Resources" into media title search box and clicks "Apply"
-        And user selects "Test File for Related Resources" item from the media list
+        And user selects the related-resource file for this run
         And user clicks on "Select media" button to select media
         And browser waits
         And user fills out the following fields

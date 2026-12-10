@@ -1,6 +1,16 @@
 
 /// <reference types="Cypress" />
 import { And } from 'cypress-cucumber-preprocessor/steps';
+import { cmsFixtureImageName } from '../../../utils/cmsFixtureImageName.js';
+
+let cropDiagnostics;
+
+afterEach(function () {
+    if (cropDiagnostics && this.currentTest.state === 'failed') {
+        cy.task('logCmsCropDiagnostics', cropDiagnostics);
+    }
+    cropDiagnostics = undefined;
+});
 
 And('user clicks on Image content type', () => {
     cy.get("dl.admin-list a[href='/media/add/cgov_image']").click();
@@ -34,18 +44,51 @@ And('user clicks on CROP IMAGE button', () => {
 })
 
 And('user sets the following crops', (dataTable) => {
+    const diagnostics = { browserErrors: [], requests: [] };
+    cropDiagnostics = diagnostics;
+    cy.intercept('GET', '**/styles/crop_*/**', (request) => {
+        const entry = { path: new URL(request.url).pathname, status: null };
+        diagnostics.requests.push(entry);
+        request.on('after:response', (response) => { entry.status = response.statusCode; });
+    });
+    cy.window().then((win) => {
+        win.addEventListener('error', (event) => {
+            const path = event.filename && new URL(event.filename, win.location.href).pathname;
+            diagnostics.browserErrors.push({ message: event.message, path, line: event.lineno });
+        });
+    });
     for (let { crop, cropcase, locator } of dataTable.hashes()) {
-        cy.get(locator).should('contain.text',crop).click({force:true});
-        cy.wait(500);
-        cy.get(`div[class*="crop-preview-wrapper"][id='${cropcase}']`).trigger('mouseover',{force:true}).find('span.cropper-face').click({force: true});
-        
-        }
-    })
+        cy.get(locator).should('contain.text', crop).click({ force: true });
+        const wrapper = `div.crop-preview-wrapper[id="${cropcase}"]`;
+        // Drupal initializes this widget once the preview enters the viewport.
+        cy.get(wrapper).scrollIntoView({ offset: { top: -120, left: 0 } });
+        cy.get(wrapper).find('img[data-drupal-iwc="image"]').should(($image) => {
+            expect($image[0].naturalWidth, `${crop} crop preview width`).to.be.greaterThan(0);
+        });
+        cy.get(wrapper).find('span.cropper-face').should('be.visible').click({ force: true });
+        cy.get(wrapper).find('input[data-drupal-iwc-value="applied"]').should('have.value', '1');
+    }
+});
+
+And('the shared image {string} exists in the CMS', (name) => {
+    const fixtureName = cmsFixtureImageName(name);
+    cy.location('pathname').should('not.include', '/media/add/');
+    cy.visit(`/admin/content/media?name=${encodeURIComponent(fixtureName)}`);
+    cy.contains('td.views-field-name a', fixtureName).should('have.text', fixtureName);
+});
+
+And('the shared file {string} is published in the CMS', (slug) => {
+    const href = `${Cypress.env('test_site_section')}/${slug}-${Cypress.env('randomStr')}`;
+    cy.location('pathname').should('not.match', /\/media\/\d+\/edit$/);
+    cy.visit('/admin/content/media?name=Test%20File%20for%20Related%20Resources');
+    cy.get(`a[href="${href}"]`).closest('tr').find('td.views-field-status')
+        .should(($status) => expect($status.text().trim()).to.equal('Published'));
+});
 
     And('user selects {string} Promotional Image from the list of images', (name) => {
         cy.get('summary:contains("Promotional Image")').first().click()
         cy.get('input[name="field_image_promotional_entity_browser_entity_browser"]').click({ force: true })
-        cy.getIframeBody('iframe.entity-browser-modal-iframe').find('input#edit-name').type(name)
+        cy.getIframeBody('iframe.entity-browser-modal-iframe').find('input#edit-name').type(cmsFixtureImageName(name))
         cy.getIframeBody('iframe.entity-browser-modal-iframe').find('input[id*="edit-submit-cgov-image-media-browser"]').click()
         cy.wait(1500)
         cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input.form-checkbox").eq(0).click()

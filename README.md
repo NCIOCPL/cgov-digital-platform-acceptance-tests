@@ -53,7 +53,7 @@ Replace password placeholders before running locally. The passwords stored in gi
 | --- | --- |
 | `npm test` | Features whose filenames do not start with `$`; includes underscore-prefixed features |
 | `npm run cypress:acsf` | ACSF functional selection; excludes filenames starting with `$`, `_`, or `\|` |
-| `npm run cypress:cms` | All features under `cypress/e2e/CMS/` |
+| `npm run cypress:cms` | CMS fixture setup, CMS regression specs, and shared fixture cleanup |
 | `npm run cypress:smoke` | Production smoke features under `cypress/e2e/ProductionSmokeTests/` |
 | `npm run cypress:run` | All features, including CMS and production smoke tests |
 
@@ -78,6 +78,10 @@ Quote paths containing spaces or `$`. A leading `_` does not disable a feature f
 5. Run the affected feature and the relevant suite before submitting changes.
 
 CMS tests can depend on resources created earlier in the suite. Preserve setup and cleanup dependencies, and check for leftover content after interrupted runs. The detailed guide covers shared state, generated content suffixes, and analytics hooks.
+
+`npm run cypress:cms -- --spec 'cypress/e2e/CMS/$Article.feature'` runs a subset with the same fixture setup and cleanup. The runner shares a fixture suffix across all phases and skips the selected feature specs if fixture setup fails.
+
+When diagnosing image setup in Chrome, set `CMS_CROP_BROWSER_LOG` to a file path and pass `--browser chrome` to capture the browser console. Cypress also logs crop request statuses when an image crop scenario fails.
 
 ### GitHub Actions and failure results
 

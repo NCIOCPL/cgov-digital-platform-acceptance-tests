@@ -36,14 +36,8 @@ Feature: User creating an image
         And user selects "Automated Test Image" as Promotional Image from the list of images
         And browser waits
         And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" from the Contents dropdown
-        And user fills out the following fields
-            | fieldLabel | value              | field_name                                                            |
-            | Heading    | 3 Feature Card Row | field_landing_contents[0][subform][field_container_heading][0][value] |
-        And user clicks on "Featured Item" in the NCIDS internal card
-        And user clicks on "Select content" button item
-        And user selects "Article to test Image" item from main page content
-        And user clicks on "Select content" button to select item
-        And "Article to test Image" had been selected
+        And user sets the new NCIDS feature card row heading to "Image Override Feature Cards"
+        And user selects "Article to test Image" as the featured item in NCIDS row "Image Override Feature Cards"
         And user selects "Add List" content item
         And user fills out the following fields
             | fieldLabel | value           | field_name                                           |
@@ -58,22 +52,22 @@ Feature: User creating an image
         When user saves the content page
 
 
-    Scenario: editor is publishing content
+    Scenario Outline: Publish an image test page
         Given user is navigating to "/user/login?show_login_fields=true"
         When user enters credentials of "siteadmin"
         And user clicks "Log in" button
         Then user is logged in and the user name "siteadmin" is displayed in the toolbar
         And the tool bar appears at the top
         When user clicks on "Content" tab
-        And user clicks on title with url "mini-landing-page-image" from the list of content
+        And user clicks on the title with url "<slug>" from the list of content
         And user clicks on the tool bar status button "Review"
         And user selects "Publish" from workflow actions
-        And browser waits
-        When user clicks on "Content" tab
-        And user clicks on title with url "article-to-test-image" from the list of content
-        And user clicks on the tool bar status button "Review"
-        And user selects "Publish" from workflow actions
-        And browser waits
+        Then the CMS moderation state is "Published"
+
+        Examples:
+            | slug                    |
+            | article-to-test-image   |
+            | mini-landing-page-image |
 
     Scenario: Verify image overrides
         Given user is navigating to the front end site with path site section plus "article-to-test-image"
@@ -82,7 +76,8 @@ Feature: User creating an image
         And credit reads "Test Credit"
         And "Enlarge Image" button is displayed
         When user is navigating to the front end site with path site section plus "mini-landing-page-image"
-        Then feature card image is displaying "main_image"
+        Then the published NCIDS feature card row is headed "Image Override Feature Cards"
+        And feature card image is displaying "main_image"
         And item in the list has an image "thumbnail_image"
 
     Scenario: Translate an image
