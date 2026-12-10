@@ -78,13 +78,13 @@ And('user selects {int} Lead Image from the list of images', (num) => {
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-submit'][value='Select image']").click({ force: true })
 });
 And('user remembers the source of selected lead image for further verification', () => {
-    cy.get('details img').then($el => {
-        const leadImgSrc= $el[0].getAttribute('src').replace('.webp','');
-              cy.task('setSharedValue', {
-            key: 'leadImgSrc',
-            value: leadImgSrc
+    cy.get('[data-drupal-selector="edit-field-image-article-wrapper"] img')
+        .should('have.length', 1).invoke('attr', 'src').then(src => {
+            cy.task('setSharedValue', {
+                key: 'leadImgSrc',
+                value: src.replace('.webp', '')
+            });
         });
-    })
 })
 
 
