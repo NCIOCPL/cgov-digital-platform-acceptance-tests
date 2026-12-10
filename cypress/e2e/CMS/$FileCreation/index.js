@@ -74,7 +74,7 @@ Then('user selects {string} option from Operations dropdown for media with title
 });
 
 When('user clicks on {string} button to edit translation of {string}', (editButton, fileName) => {
-    cy.get(`a:contains("${fileName}")`).parent().parent().find('li.edit.dropbutton-action').find('a').should('have.text', editButton).click({ force: true });
+    cy.get(`a:contains("${fileName}")`).parent().parent().find('li.edit.dropbutton__item').find('a').should('have.text', editButton).click({ force: true });
 })
 
 And('user deletes test file and translation with url {string}', (url) => {

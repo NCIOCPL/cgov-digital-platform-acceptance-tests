@@ -294,7 +294,7 @@ And('user clicks on the {string} action button', (buttonLabel) => {
 });
 
 And('user clicks on {string} from  dropdown button under {string}', (deleteBtn, termName) => {
-    cy.get(`a.menu-item__link:contains("${termName}")`).parent().parent().parent().parent().find(`li.delete.dropbutton-action a:contains("${deleteBtn}")`).click({ force: true });
+    cy.get(`a.menu-item__link:contains("${termName}")`).parent().parent().parent().parent().find(`li.delete.dropbutton__item a:contains("${deleteBtn}")`).click({ force: true });
 });
 
 And('user clicks on {string} button to select the item', (selectContent) => {

@@ -375,7 +375,7 @@ And('user removes {string} section', (removeSection) => {
 });
 
 And('user confirms removal', () => {
-    cy.get(`li.confirm-remove.dropbutton-action input[value='Confirm removal']`).click({ force: true });
+    cy.get(`li.confirm-remove.dropbutton__item input[value='Confirm removal']`).click({ force: true });
 });
 
 And('user clicks on the title with url {string} from the list of content', (contentHref) => {
@@ -415,11 +415,11 @@ Then('the page title is {string}', (title) => {
 });
 
 When('user clicks on {string} button to add translation', (addBtn) => {
-    cy.get(`li.add.dropbutton-action a:contains("${addBtn}")`).click({ force: true });
+    cy.get(`li.add.dropbutton__item a:contains("${addBtn}")`).click({ force: true });
 });
 
 When('user clicks on {string} button to edit translation', (editBtn) => {
-    cy.get(`li.edit.dropbutton-action a:contains("${editBtn}")`).eq(1).click({ force: true });
+    cy.get(`li.edit.dropbutton__item a:contains("${editBtn}")`).eq(1).click({ force: true });
 });
 
 
@@ -432,7 +432,7 @@ And('Related Resources section was translated as {string}', (relatedResources) =
 });
 
 And('dropdown to add link under related resources was translated to start with {string}', (dropDownText) => {
-    cy.get(`li[class*="-link dropbutton__item dropbutton-action"] input[value^='${dropDownText}']`).should('be.visible');
+    cy.get(`li[class*="-link dropbutton__item dropbutton"] input[value^='${dropDownText}']`).should('be.visible');
 });
 
 And('button to add citation was translated as {string}', (citationBtn) => {

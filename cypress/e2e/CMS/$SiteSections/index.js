@@ -148,7 +148,7 @@ And('user selects {string} link under {string}', (children, parentName) => {
 });
 
 And('user selects {string} operation for {string}', (btn, termName) => {
-    cy.get(`a.menu-item__link:contains("${termName}")`).parent().parent().parent().parent().find(`td li.dropbutton-action a:contains("${btn}")`).click({ force: true });
+    cy.get(`a.menu-item__link:contains("${termName}")`).parent().parent().parent().parent().find(`td li.dropbutton__item a:contains("${btn}")`).click({ force: true });
 });
 
 And('user checks {string} checkbox to set as a nav root', (setNavRoot) => {
