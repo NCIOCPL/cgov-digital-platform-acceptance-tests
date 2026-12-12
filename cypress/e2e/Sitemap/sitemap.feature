@@ -35,7 +35,6 @@ Feature: Blog series RSS Feed
             | {BASE_URL}/about-cancer/coping/feelings/relaxation/loukissas-jennifer | Biography                      |
             | {BASE_URL}/about-cancer/coping/feelings/relaxation/duke-university    | Cancer Center                  |
             | {BASE_URL}/types/breast/research                                      | Cancer Research List Page      |
-            | {BASE_URL}/espanol/tipos/seno/pro                                     | Cancer Type Home Page          |
             | {BASE_URL}/about-cancer/coping/nci-workshop-event                     | Event                          |
             | {BASE_URL}/news-events                                                | Home and Landing Page          |
             | {BASE_URL}/pets                                                       | Mini Landing Page              |

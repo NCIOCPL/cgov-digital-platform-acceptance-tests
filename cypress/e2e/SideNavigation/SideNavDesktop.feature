@@ -121,35 +121,6 @@ Feature: As a user, I want to be able to navigate to a different site sections u
         And status code is 403 on "/api-test/b/4" or 404 if it is acsf
     
 
-    ### the following scenarios are mimicking CTHP's nav structure
-    Scenario: site section that has the same landing page as it's first child's section
-        Given user is navigating to "/api-test/a/6"
-        Then the current page is "A.6.1"
-        And 1 level up section is "A.6"
-        And the following nav children are displayed
-            | A.6.1.1 |
-        And the following nav siblings are displayed
-            | A.6.2 |
-        And section "A.6.2" is not expanded
-
-    Scenario: site section one level deeper of the second child (parent's sibling is not showing it's children(e.g. not expanded))
-        Given user is navigating to "/api-test/a/6/2/1"
-        Then the current page is "A.6.2.1"
-        And 1 level up section is "A.6.2"
-        And 2 level up section is "A.6"
-        And the children are not displayed
-        And section "A.6.1" is not expanded
-
-    Scenario: site section one level deeper of the first child (parent's sibling is not showing it's children(e.g. not expanded))
-        Given user is navigating to "/api-test/a/6/1/1"
-        Then the current page is "A.6.1.1"
-        And 1 level up section is "A.6.1"
-        And 2 level up section is "A.6"
-        And the children are not displayed
-        And section "A.6.2" is not expanded
-
-
-
 ### Analytics
 
 Scenario: Click even fires when user clicks on nav root

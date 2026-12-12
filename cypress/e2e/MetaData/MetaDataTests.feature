@@ -79,8 +79,6 @@ Feature: MetaData Tests
             | /types/breast/hp/breast-prevention-pdq                                                      | Prevention: default | PDQ Cancer Information Summary         |
             | /espanol/tipos/seno/pro/prevencion-seno-pdq                                                 | Prevention: default | PDQ Cancer Information Summary Spanish |
             | /about-cancer/treatment/drugs/blinatumomab                                                  | default             | PDQ Drug Information Summary           |
-            | /types/breast                                                                               | default             | Cancer Type Home Page                  |
-            | /espanol/tipos/seno                                                                         | default             | Cancer Type Home Page Spanish          |
             | /news-events/cancer-currents-blog                                                           | default             | Blog Series                            |
             | /espanol/noticias/temas-y-relatos-blog                                                      | default             | Blog Series Spanish                    |
             | /news-events/cancer-currents-blog/2019/vitamin-d-supplement-cancer-prevention               | default             | Blog Post                              |
