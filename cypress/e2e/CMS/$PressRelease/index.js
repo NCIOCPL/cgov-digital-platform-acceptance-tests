@@ -1,6 +1,5 @@
 /// <reference types="Cypress" />
 import { And } from 'cypress-cucumber-preprocessor/steps';
-import { extractImgName } from "../../../utils/extractImgName.js";
 
 const siteSection = Cypress.env('test_site_section');
 const frontEndBaseUrl = Cypress.env('front_end_base_url');
@@ -19,19 +18,6 @@ And('user remembers the source of selected lead image for further verification',
     })
 })
 
-
-And('user selects {int} Promotional Image from the list of images', (num) => {
-    cy.get('summary:contains("Promotional Image")').first().click()
-    cy.get('input[name="field_image_promotional_entity_browser_entity_browser"]').click({ force: true })
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id^='edit-entity-browser-select-media']").eq(num - 1).check()
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-submit'][value='Select image']").click({ force: true })
-})
-
-And('user remembers the source of selected promo image for further verification', () => {
-    cy.get('div[id*="edit-field-image-promotional"] img').then($el => {
-         Cypress.env('tempVar1', $el[0].getAttribute('src').replace('.webp',''))
-    })
-})
 
 And('user selects {string} checkbox', (dateDisplay) => {
     cy.get(`div#edit-field-date-display-mode label:contains("${dateDisplay}")`).parent().find('input.form-checkbox').check({ force: true })
@@ -117,15 +103,12 @@ And('the list item description reads {string}', (desc) => {
     cy.get('.cgdp-dynamic-list > ul> li').find('p').first().should('have.text', desc);
 });
 
-And('the promotional image for press release is matching the earlier selected image', () => {
-    const expectedSrc = ( Cypress.env('tempVar1').replace(/\?itok=[\S]+/, '')).replace(/^(.*?)\/public/, '');
-    const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '')
-
-    cy.get('.cgdp-dynamic-list > ul> li').find('img').then($el => {
-        const source = $el[0].getAttribute('src');
-        const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '')
-        expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''))
-    })
+And('the press release list image for {string} is displaying {string}', (url, image) => {
+    cy.get(`.cgdp-dynamic-list > ul > li a[href*="${siteSection}/${url}-${randomStr}"]`)
+        .closest('li')
+        .find('img')
+        .should('have.attr', 'src')
+        .and('include', image);
 });
 
 And('user removes the Lead Image', () => {
@@ -142,17 +125,6 @@ And('public use text is not displayed', () => {
 
 And('user is navigating to the front end site plus {string}', (path) => {
     cy.visit(`${frontEndBaseUrl}/${path}`);
-});
-
-Then('the promo image is matching the earlier selected image', () => {
-    const expectedSrc = ( Cypress.env('tempVar1').replace(/\?itok=[\S]+/, '')).replace(/^(.*?)\/public/, '');
-    const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '')
-
-    cy.get('div.feature-card').find('img').then($el => {
-        const source = $el[0].getAttribute('src');
-        const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '')
-        expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''))
-    });
 });
 
 And('body was translated as {string}', (title) => {

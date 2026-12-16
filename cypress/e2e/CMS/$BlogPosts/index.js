@@ -49,22 +49,9 @@ And('user selects {int} Lead Image from the list of images', (num) => {
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-submit'][value='Select image']").click()
 });
 
-And('user selects {int} Promotional Image from the list of images', (num) => {
-    cy.get('summary:contains("Promotional Image")').first().click()
-    cy.get('input[name="field_image_promotional_entity_browser_entity_browser"]').click()
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id^='edit-entity-browser-select-media']").eq(num - 1).check()
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-submit'][value='Select image']").click()
-});
-
 And('user remembers the source of selected lead image for further verification', () => {
     cy.get('details img').then($el => {
        Cypress.env('tempVar1', $el[0].getAttribute('src').replace('.webp',''))
-    });
-});
-
-And('user remembers the source of selected promo image for further verification', () => {
-    cy.get('details img').eq(1).then($el => {
-        Cypress.env('tempImg',$el[0].getAttribute('src').replace('.webp',''))
     });
 });
 
@@ -214,17 +201,6 @@ And('user selects {string} from Blog Series dropdown', (blogSeries) => {
             cy.get('select[name="field_blog_series"]').select($opt[0].textContent);
             return;
         }
-    })
-});
-
-Then('the promo image is matching the earlier selected image', () => {
-    const expectedSrc = (Cypress.env('tempImg').replace(/\?itok=[\S]+/, '')).replace(/^(.*?)\/public/, '');
-    const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '')
-
-    cy.get('div.feature-card').find('img').then($el => {
-        const source = $el[0].getAttribute('src');
-        const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '')
-        expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''))
     })
 });
 

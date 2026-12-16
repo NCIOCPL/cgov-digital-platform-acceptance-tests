@@ -29,9 +29,8 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user selects "Overview" from CTHP Card Theme dropdown number 1
         And browser waits
         And user fills out Overview Card Text field text area with "Description of Overview Card of CTHP content type"
-        And user selects 3 Promotional Image from the list of images
+        And user selects "NCIDS Image" as Promotional Image from the list of images
         And browser waits
-        And user remembers the source of selected promo image for further verification
         When user saves the content page
 
     Scenario: Adding guide card
@@ -321,12 +320,12 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user selects the "Add Two Item Feature Card Row" content item
-        And user clicks on the "Featured Item" link in the "Internal Feature Card" text area
+        And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" content item
+        And user expands Featured Item in the NCIDS internal card
         And browser waits
         And user clicks on "Select content" button item
         And browser waits
-        And user selects "Automated Test Cancer Type Homepage Patient" item from main page content
+        And user selects "Automated Test Cancer Type Homepage Patient" item from the list
         And user clicks on "Select content" button to select item
         And browser waits
         And "Automated Test Cancer Type Homepage Patient" had been selected
@@ -339,7 +338,7 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
     Scenario: Verify promo image and card titles in mini landing page
         Given user is navigating to the front end site with path site section plus "mini-landing-page-test-promo"
         Then page title is "Test Resource Mini Landing Page"
-        Then the promo image is matching the earlier selected image
+        Then feature card image is displaying "panoramic_image"
         And the Card Title has a link "Automated Test Cancer Type Homepage - Card Title" with href "/about-cancer/understanding/cancer-type-homepage-edited"
         And feature card description reads "Automated Test Cancer Type Homepage - Feature Card Desc"
 
@@ -353,7 +352,7 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user removes "Two Item Feature Card Row" section
+        And user removes the NCIDS feature card row
         And user confirms removal
         And browser waits
         Then user saves the content page
@@ -509,9 +508,8 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And browser waits
         And user selects "Overview" from CTHP Card Theme dropdown number 1
         And browser waits
-        And user selects 3 Promotional Image from the list of images
+        And user selects "NCIDS Image" as Promotional Image from the list of images
         And browser waits
-        And user remembers the source of selected promo image for further verification
         And user selects "Include in search" from Search Engine Restrictions dropdown
         Then user saves the content page
 
@@ -823,12 +821,12 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user selects the "Add Two Item Feature Card Row" content item
-        And user clicks on the "Featured Item" link in the "Internal Feature Card" text area
+        And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" content item
+        And user expands Featured Item in the NCIDS internal card
         And browser waits
         And user clicks on "Select content" button item
         And browser waits
-        And user selects "Automated Test Cancer Type Homepage HP" item from main page content
+        And user selects "Automated Test Cancer Type Homepage HP" item from the list
         And user clicks on "Select content" button to select item
         And browser waits
         And "Automated Test Cancer Type Homepage HP" had been selected
@@ -841,7 +839,7 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
     Scenario: Verify promo image and card titles in mini landing page
         Given user is navigating to the front end site with path site section plus "mini-landing-page-test-promo"
         Then page title is "Test Resource Mini Landing Page"
-        Then the promo image is matching the earlier selected image
+        Then feature card image is displaying "panoramic_image"
         And the Card Title has a link "Automated Test Cancer Type Homepage HP - Card Title" with href "/about-cancer/understanding/cancer-type-homepage-hp-edited"
         And feature card description reads "Automated Test Cancer Type Homepage HP - Feature Card Desc"
 
@@ -855,7 +853,7 @@ Feature: As a cms user I want to be able to create Cancer Type Homepage content 
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user removes "Two Item Feature Card Row" section
+        And user removes the NCIDS feature card row
         And user confirms removal
         And browser waits
         Then user saves the content page

@@ -218,12 +218,12 @@ Feature: As a cms user I want to be able to create Blog Series content type to p
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user selects the "Add Two Item Feature Card Row" content item
-        And user clicks on the "Featured Item" link in the "Internal Feature Card" text area
+        And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" content item
+        And user expands Featured Item in the NCIDS internal card
         And browser waits
         And user clicks on "Select content" button item
         And browser waits
-        And user selects "Automated Test Blog Series Edited" item from main page content
+        And user selects "Automated Test Blog Series Edited" item from the list
         And user clicks on "Select content" button to select the item
         And browser waits
         And "Automated Test Blog Series Edited" had been selected
@@ -251,7 +251,7 @@ Feature: As a cms user I want to be able to create Blog Series content type to p
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user removes "Two Item Feature Card Row" section
+        And user removes the NCIDS feature card row
         And user confirms removal
         And browser waits
         Then user saves the content page
