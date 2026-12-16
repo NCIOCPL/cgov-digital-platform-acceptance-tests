@@ -1,6 +1,5 @@
 /// <reference types="Cypress" />
 import { And, Given } from 'cypress-cucumber-preprocessor/steps';
-import { extractImgName } from "../../utils/extractImgName.js";
 
 const siteSection = Cypress.env('test_site_section');
 const randomStr = Cypress.env('randomStr');
@@ -38,19 +37,6 @@ And('{string} dropdown displays {string}', (drodownName, option) => {
     cy.get(`select[id='edit-langcode-0-value']`).find(`option:contains('${option}')`).should('be.visible');
 });
 
-
-And('user selects {int} Promotional Image from the list of images', (num) => {
-    cy.get('summary:contains("Promotional Image")').first().click()
-    cy.get('input[name="field_override_image_promotional_entity_browser_entity_browser"]').click({ force: true });
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id^='edit-entity-browser-select-media']").eq(num - 1).check();
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-submit'][value='Select image']").click({ force: true });
-});
-
-And('user remembers the source of selected promo image for further verification', () => {
-    cy.get('div[id*="edit-field-override-image-promotional-current-items"] img').then($el => {
-     Cypress.env('tempImg',$el[0].getAttribute('src').replace('.webp', ''))
-    });
-});
 
 
 And('user clicks on {string} button to select image', (imgButton) => {
@@ -201,15 +187,8 @@ And('the Custom block item with title {string} does not exist in the list of Cus
     cy.get('div.view-content tr').find(`a:contains('${titleText}')`).should('not.exist');
 });
 
-And('the promo image in {int} feature card is matching the earlier selected promo image in the External Link Block used for embeddding', (position) => {
-    const expectedSrc = (Cypress.env('tempImg').replace(/\?itok=[\S]+/, '')).replace(/^(.*?)\/public/, '');
-    const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '')
-
-    cy.get('.nci-card').find('img').then($el => {
-        const source = $el[0].getAttribute('src');
-        const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '')
-        expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''))
-    })
+And('the promo image in {int} External Link Block feature card is displaying {string}', (position, image) => {
+    cy.get('.nci-card').eq(position - 1).find('img').should('have.attr', 'src').and('include', image);
 });
 
 And('user fills out {string} text area in Raw HTML block with {string}', (field, value) => {

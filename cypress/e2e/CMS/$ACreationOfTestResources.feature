@@ -130,6 +130,7 @@ Feature: Adding any necessary test resources
         And user clicks on "Add content" action button
         And user clicks on "Mini Landing Page" content type
         Then page title is "Mini Landing Page"
+        And user selects the "NCIDS" mini landing page style
         When user selects test site section
         And user fills out the following fields
             | fieldLabel               | value                                               | field_name                     |

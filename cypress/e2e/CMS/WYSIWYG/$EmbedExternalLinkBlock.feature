@@ -18,9 +18,8 @@ Feature: As a cms user I want to be able to embed External Link Block in Article
             | Featured Item Url | https://combatcovid.hhs.gov/         | field_featured_url[0][uri]                |
             | Card Title        | External Link Block Card Title       | field_override_card_title[0][value]       |
             | Card Description  | External Link Block Card Description | field_override_card_description[0][value] |
-        And user selects 3 Promotional Image from the list of images
+        And user selects "NCIDS Image" as the External Link Block Promotional Image
         And browser waits
-        And user remembers the source of selected promo image for further verification
         Then user saves the content page
 
 
@@ -123,7 +122,7 @@ Feature: As a cms user I want to be able to embed External Link Block in Article
         And 1 feature card displays the following features in external link block
             | alignment       | description                          | linkText                       | link                         |
             | embedded-entity | External Link Block Card Description | External Link Block Card Title | https://combatcovid.hhs.gov/ |
-        And the promo image in 1 feature card is matching the earlier selected promo image in the External Link Block used for embeddding
+        And the promo image in 1 External Link Block feature card is displaying "panoramic_image"
         And 2 section heading reads "Article Heading2"
         And 2 description reads "External Link Block No Image,Left:"
         And 2 feature card displays the following features in external link block

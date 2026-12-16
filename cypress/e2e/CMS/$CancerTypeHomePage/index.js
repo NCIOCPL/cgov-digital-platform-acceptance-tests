@@ -1,6 +1,5 @@
 /// <reference types="Cypress" />
 import { And, Then } from 'cypress-cucumber-preprocessor/steps';
-import { extractImgName } from "../../../utils/extractImgName.js";
 
 
 const siteSection = Cypress.env('test_site_section');
@@ -256,36 +255,6 @@ And('user filters published list by {string} and clicks {string} button', (dropd
 And('user selects {int} Video from the list of main page videos', (num) => {
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find('input.form-checkbox').eq(num - 1).check()
 })
-
-And('user selects {int} Promotional Image from the list of images', (num) => {
-    cy.get('summary:contains("Promotional Image")').first().click()
-    cy.get('input[name="field_image_promotional_entity_browser_entity_browser"]').click({ force: true })
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id^='edit-entity-browser-select-media']").eq(num - 1).check()
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-submit'][value='Select image']").click({ force: true })
-});
-
-And('user remembers the source of selected promo image for further verification', () => {
-    cy.get('div[id*="edit-field-image-promotional"] img').then($el => {
-       const imgSrc = $el[0].getAttribute('src').replace('.webp', '')
-         cy.task('setSharedValue', {
-        key: 'tempImg',
-        value: imgSrc
-      });
-    });
-});
-
-Then('the promo image is matching the earlier selected image', () => {
-     cy.task('getSharedValue', 'tempImg').then((tempImg) => {
-    const expectedSrc = tempImg.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '');
-    const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '')
-
-    cy.get('div.feature-card').find('img').then($el => {
-        const source = $el[0].getAttribute('src');
-        const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '')
-        expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''))
-    })
-})
-});
 
 And('Current Page Audience dropdown has the following values', (dataTable) => {
     for (let { option } of dataTable.hashes()) {
