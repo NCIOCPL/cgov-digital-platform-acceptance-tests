@@ -5,7 +5,7 @@ Feature: As a site admin I want to configure site alert
         When user enters credentials of "siteadmin"
         And user clicks "Log in" button
         When user is logged in and the user name "siteadmin" is displayed in the toolbar
-        And user is navigating to "/admin/structure/block/block-content"
+        And user is navigating to "/admin/content/block"
         And user clicks on "Add content block" button
         Then the list of block contents appears
         When user clicks on "Raw HTML Block" content
