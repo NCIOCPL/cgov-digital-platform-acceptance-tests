@@ -14,7 +14,7 @@ Feature: As a user, I want to able to see individual's biography page with all i
         And the following social media links are present
             | socialMedia | href                                                        |
             | twitter     | https://twitter.com/jloukissas                              |
-            | linkedin    | https://www.linkedin.com/company/jennifer-loukissas-b09b254 |
+            | linkedin    | https://www.linkedin.com/in/jennifer-loukissas-b09b254      |
         And biography description contains text "Follow Ms. Loukissas on Twitter "
         And "Related Resources" section contains the following links
             | title                               | href                                     |
