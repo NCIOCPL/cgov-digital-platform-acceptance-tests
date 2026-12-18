@@ -100,7 +100,7 @@ Feature: As a cms user I want to be able to create Biography content type to pro
         And the following social media links are present
             | socialMedia             | href                                         |
             | Twitter                 | https://twitter.com/profilename              |
-            | LinkedIn                | https://www.linkedin.com/company/profilename |
+            | LinkedIn                | https://www.linkedin.com/in/profilename      |
             | Scientific Publications | https://www.ncbi.nlm.nih.gov/                |
 
     Scenario: Edit and republish biography content type
