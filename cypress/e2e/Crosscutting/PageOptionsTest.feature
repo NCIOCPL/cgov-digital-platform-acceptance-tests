@@ -29,7 +29,7 @@ Feature: Page Options tests
             | /espanol/infografia-nci                                                                     | Imprimir,Enviar por correo electrónico |
             | /about-cancer/coping/feelings/relaxation/hedge-maze                                         | Print,Email                            |
 
-    Scenario Outline: Verify that Page options do not exist exists on the home page, landing page and special template pages
+    Scenario Outline: Verify that Page options do not exist on the home page, landing page and special template pages
         Given user is navigating to "<url>"
         Then the page options do not exist
 
