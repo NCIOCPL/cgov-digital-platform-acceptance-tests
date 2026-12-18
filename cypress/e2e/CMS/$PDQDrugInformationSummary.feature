@@ -58,10 +58,7 @@ Feature: Author and publish PDQ Drug Information Summaries
             | title                | link                    |
             | Single drug resource | https://www.cancer.gov/ |
         And DIS public use text links to "/policies/copyright-reuse"
-        Given user is navigating to "/user/login?show_login_fields=true"
-        When user enters credentials of "siteadmin"
-        And user clicks "Log in" button
-        And user clicks on "Content" tab
+        Given user is navigating to "/admin/content"
         And user clicks on title with url "test-dis-single" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "Request Archive" button from Moderation sidebar
@@ -126,10 +123,7 @@ Feature: Author and publish PDQ Drug Information Summaries
             | title                | link                    |
             | Combination resource | https://www.cancer.gov/ |
         And DIS public use text links to "/policies/copyright-reuse"
-        Given user is navigating to "/user/login?show_login_fields=true"
-        When user enters credentials of "siteadmin"
-        And user clicks "Log in" button
-        And user clicks on "Content" tab
+        Given user is navigating to "/admin/content"
         And user clicks on title with url "test-dis-combination" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "Request Archive" button from Moderation sidebar
