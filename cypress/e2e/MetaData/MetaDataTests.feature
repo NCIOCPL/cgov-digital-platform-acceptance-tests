@@ -101,6 +101,13 @@ Feature: MetaData Tests
             | /research/progress/discovery/gutcheck-intro-video                                           | default             | Video                                  |
             | /espanol/cancer/tratamiento/tipos/inmunoterapia/estimulacion-inmunitaria-noespecifica-video | default             | Video Spanish                          |
 
+    Scenario: Verify event group and event series meta tags
+        Given user is navigating to "/news-events/events/dceg-seminar-buman"
+        Then the page contains meta tags with the following names
+            | name             | content          |
+            | cgdp.eventGroup  | CGH              |
+            | cgdp.eventSeries | NCI Event Series |
+
     Scenario Outline: Check title meta tag
         Given user is navigating to "<path>"
         Then the page contains title meta tag with the following content
