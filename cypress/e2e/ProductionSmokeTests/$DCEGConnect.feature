@@ -12,4 +12,9 @@ Feature: Basic checks to ensure DCEG connect production site is up and running
         And page title is "What to Expect"
         And page options are displayed
         And content is displayed
+
+    Scenario: English 404 page
+        Given user is navigating to "/chicken" with a 404 status
+        Then page title is "Page Not Found"
+        And the text "We can't find the page you're looking for." is displayed
        

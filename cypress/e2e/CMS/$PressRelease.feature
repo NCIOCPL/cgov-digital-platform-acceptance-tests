@@ -26,9 +26,8 @@ Feature: As a cms user I want to be able to create Press Release content type to
         And user selects 1 Lead Image from the list of images
         And browser waits
         And user remembers the source of selected lead image for further verification
-        And user selects 3 Promotional Image from the list of images
+        And user selects "NCIDS Image" as Promotional Image from the list of images
         And browser waits
-        And user remembers the source of selected promo image for further verification
         And user selects "Posted Date" checkbox
         And user selects "Reviewed Date" checkbox
         And user selects "Updated Date" checkbox
@@ -63,7 +62,7 @@ Feature: As a cms user I want to be able to create Press Release content type to
         Then "Automated Test Press Release" is a link with href that contains site section and "/press-release"
         And today date is displayed in format "month dd,yyyy"
         And the list item description reads "Press Release List Description"
-        And the promotional image for press release is matching the earlier selected image
+        And the press release list image for "press-release" is displaying "contextual_image"
 
 
     Scenario: Edit and republish press release content type
@@ -100,15 +99,18 @@ Feature: As a cms user I want to be able to create Press Release content type to
         And browser waits
         And user removes the Promotional Image
         And browser waits
-        And user selects 4 Promotional Image from the list of images
+        And user selects "Automated Test Image" as Promotional Image from the list of images
+        And the promotional image preview shows "main_image"
         And browser waits
-        And user remembers the source of selected promo image for further verification
         And user selects "Do Not Display" from "Public Use Text" dropdown
         When user saves the content page
         And user clicks on the tool bar status button "Editing"
         And user selects "Submit for Review" from workflow actions
         And user clicks on the tool bar status button "Post-Publication Review"
         And user selects "Publish" from workflow actions
+        And user clicks on the tool bar status button "Published"
+        And user clicks "View in edit form" button from other actions
+        And the promotional image preview shows "main_image"
 
 
     Scenario: Verify edited content
@@ -122,7 +124,7 @@ Feature: As a cms user I want to be able to create Press Release content type to
         Given user is navigating to the front end site plus "news-events"
         Then "Automated Test Press Release Edited" is a link with href that contains site section and "/press-release-edited"
         And today date is displayed in format "month dd,yyyy"
-        And the promotional image for press release is matching the earlier selected image
+        And the press release list image for "press-release-edited" is displaying "main_image"
 
     Scenario: Add a featured item to mini landing page
         Given user is navigating to "/user/login?show_login_fields=true"
@@ -134,12 +136,12 @@ Feature: As a cms user I want to be able to create Press Release content type to
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user selects the "Add Two Item Feature Card Row" content item
-        And user clicks on the "Featured Item" link in the "Internal Feature Card" text area
+        And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" content item
+        And user expands Featured Item in the NCIDS internal card
         And browser waits
         And user clicks on "Select content" button item
         And browser waits
-        And user selects "Automated Test Press Release Edited" item from main page content
+        And user selects "Automated Test Press Release Edited" item from the list
         And user clicks on "Select content" button to select item
         And browser waits
         And "Automated Test Press Release Edited" had been selected
@@ -152,7 +154,7 @@ Feature: As a cms user I want to be able to create Press Release content type to
     Scenario: Verify promo image and card titles in mini landing page
         Given user is navigating to the front end site with path site section plus "mini-landing-page-test-promo"
         Then page title is "Test Resource Mini Landing Page"
-        And the promo image is matching the earlier selected image
+        And feature card image is displaying "main_image"
         And the Card Title has a link "Automated Test Press Release - Card Title Edited" with href "/about-cancer/understanding/press-release-edited"
         And feature card description reads "Automated Test Press Release - Feature Card Desc Edited"
 
@@ -166,7 +168,7 @@ Feature: As a cms user I want to be able to create Press Release content type to
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user removes "Two Item Feature Card Row" section
+        And user removes the NCIDS feature card row
         And user confirms removal
         And browser waits
         Then user saves the content page

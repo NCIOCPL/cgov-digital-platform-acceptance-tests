@@ -39,3 +39,7 @@ And('page options are displayed', () => {
 And('content is displayed', () => {
     cy.get('div.cgdp-inner-content-area').should('be.visible').and('not.be.empty');
 });
+
+And('the text {string} is displayed', (str) => {
+    cy.get(`p:contains("${str}")`).should('be.visible');
+});

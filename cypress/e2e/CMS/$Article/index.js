@@ -1,6 +1,5 @@
 /// <reference types="Cypress" />
 import { And } from 'cypress-cucumber-preprocessor/steps';
-import { extractImgName } from "../../../utils/extractImgName.js";
 
 const siteSection = Cypress.env('test_site_section');
 const frontEndBaseUrl = Cypress.env('front_end_base_url');
@@ -78,32 +77,15 @@ And('user selects {int} Lead Image from the list of images', (num) => {
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-submit'][value='Select image']").click({ force: true })
 });
 And('user remembers the source of selected lead image for further verification', () => {
-    cy.get('details img').then($el => {
-        const leadImgSrc= $el[0].getAttribute('src').replace('.webp','');
-              cy.task('setSharedValue', {
-            key: 'leadImgSrc',
-            value: leadImgSrc
+    cy.get('[data-drupal-selector="edit-field-image-article-wrapper"] img')
+        .should('have.length', 1).invoke('attr', 'src').then(src => {
+            cy.task('setSharedValue', {
+                key: 'leadImgSrc',
+                value: src.replace('.webp', '')
+            });
         });
-    })
 })
 
-
-And('user selects {int} Promotional Image from the list of images', (num) => {
-    cy.get('summary:contains("Promotional Image")').first().click()
-    cy.get('input[name="field_image_promotional_entity_browser_entity_browser"]').click({ force: true })
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id^='edit-entity-browser-select-media']").eq(num - 1).check()
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-submit'][value='Select image']").click({ force: true })
-});
-
-And('user remembers the source of selected promo image for further verification', () => {
-    cy.get('div[id*="edit-field-image-promotional"] img').then($el => {
-        const promoImg = $el[0].getAttribute('src').replace('.webp','')
-         cy.task('setSharedValue', {
-            key: 'promoImgSrc',
-            value: promoImg
-        });
-    });
-});
 
 And('user selects {string} checkbox', (dateDisplay) => {
     cy.get(`div#edit-field-date-display-mode label:contains("${dateDisplay}")`).parent().find('input.form-checkbox').check({ force: true })
@@ -147,19 +129,6 @@ And('user clicks on {string} link in the {string} text area', (title, cartOption
     cy.get(`div.paragraph-type-title:contains('${cartOption}')`).parent().parent().find(`span:contains('${title}')`).parent().click();
 });
 
-Then('the promo image is matching the earlier selected image', () => {
-      cy.task('getSharedValue', 'promoImgSrc').then((promoImgSrc) => {
-    const expectedSrc = promoImgSrc.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '');
-    const extractedImageName = extractImgName(expectedSrc).replace(/\.jpg|\.jpeg|\.png/, '')
-
-    cy.get('div.feature-card').find('img').then($el => {
-        const source = $el[0].getAttribute('src');
-        const actSrc = source.replace(/\?itok=[\S]+/, '').replace(/^(.*?)\/public/, '')
-        expect(actSrc).to.include(extractedImageName.replaceAll('_', '-').replace('article', ''))
-    })
-})
-});
-
 And('Link section under related resources was translated as {string}', (linkText) => {
     cy.get(`summary.claro-details__summary:contains("${linkText}")`).should('be.visible');
 });
@@ -181,5 +150,5 @@ And('Add Body Section was translated as {string}', (addBodySection) => {
 });
 
 And('user clicks on title with url spanish path {string} site section plus {string}', (spPath, purl) => {
-    cy.get(`a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
 });

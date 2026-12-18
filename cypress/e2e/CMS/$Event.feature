@@ -36,9 +36,8 @@ Feature: As a cms user I want to be able to create Event content type to promote
         And browser waits
         And user remembers the source of selected lead image for further verification
         And browser waits
-        And user selects 3 Promotional Image from the list of images
+        And user selects "NCIDS Image" as Promotional Image from the list of images
         And browser waits
-        And user remembers the source of selected promo image for further verification
         And user selects "Review" from "Save as" dropdown
         Then user saves the content page
 
@@ -162,12 +161,12 @@ Feature: As a cms user I want to be able to create Event content type to promote
         And user clicks on the title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user selects the "Add Two Item Feature Card Row" content item
-        And user clicks on the "Featured Item" link in the "Internal Feature Card" text area
+        And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" content item
+        And user expands Featured Item in the NCIDS internal card
         And browser waits
         And user clicks on "Select content" button item
         And browser waits
-        And user selects "Automated Test Event Edited" item from main page content
+        And user selects "Automated Test Event Edited" item from the list
         And user clicks on "Select content" button to select item
         And browser waits
         And "Automated Test Event Edited" had been selected
@@ -180,7 +179,7 @@ Feature: As a cms user I want to be able to create Event content type to promote
     Scenario: Verify promo image and card titles in mini landing page
         Given user is navigating to the front end site with path site section plus "mini-landing-page-test-promo"
         Then page title is "Test Resource Mini Landing Page"
-        Then the promo image is matching the earlier selected image
+        Then feature card image is displaying "panoramic_image"
         And the Card Title has a link "Automated Test Event - Card Title Edited" with href "/about-cancer/understanding/test-event-edited"
         And feature card description reads "Automated Test Event - Feature Card Desc Edited"
 
@@ -194,7 +193,7 @@ Feature: As a cms user I want to be able to create Event content type to promote
         And user clicks on title with url "mini-landing-page-test-promo" from the list of content
         And user clicks on the tool bar status button "Published"
         And user clicks "View in edit form" button from other actions
-        And user removes "Two Item Feature Card Row" section
+        And user removes the NCIDS feature card row
         And user confirms removal
         And browser waits
         Then user saves the content page

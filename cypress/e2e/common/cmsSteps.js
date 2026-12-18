@@ -321,25 +321,29 @@ Then('{string} label is displayed {int} times', (contentType, num) => {
     cy.get(`.layout-region.layout-region-node-main label:contains('${contentType}')`).should('have.length', num)
 })
 
-//this needs to be pass, the iframe locators are the same.
+function getCitationField(num) {
+    return cy.get(`textarea[name="field_citation[${num - 1}][subform][field_citation_content][0][value]"]`)
+        .closest('.js-form-item');
+}
+
 And('user types {string} in the {int} citation body field', (value, num) => {
-    
-    cy.get('table[id*="field-citation-values"]').find('.ck-content[contenteditable=true]').eq(num-1).then(el => {
-        const editor = el[0].ckeditorInstance
-        editor.data.set(value)
-    });
-    
-})
+    getCitationField(num).find('.ck-editor__editable[contenteditable=true]')
+        .should('have.length', 1)
+        .its('0.ckeditorInstance').should('exist')
+        .then(editor => editor.setData(value));
+});
 
 And('user clicks on icon to add a link to {int} citation', (num) => {
-    cy.get("table[id*='field-citation-values'] button[data-cke-tooltip-text*='Link']").eq(num - 1).click()
-})
+    getCitationField(num).find('button[data-cke-tooltip-text^="Link"]').click();
+});
 
 And('user types {string} in the citation url field and saves it', (link) => {
-    cy.get("div[class='ck ck-labeled-field-view__input-wrapper']").find('input[class*="form-linkit"]').focus().type(link)
-    cy.get('button[class="ck ck-button ck-button-action ck-button-bold ck-off ck-button_with-text"]').click({force:true})
-    cy.wait(3000)
-})
+    const linkForm = 'form.ck-link-form:visible';
+
+    cy.get(linkForm).find('input[inputmode="url"], input[type="url"]').type(link);
+    cy.get(linkForm).find('button[type="submit"]').click({ force: true });
+    cy.get(linkForm).should('not.exist');
+});
 
 And('{string} titled citation paragraph is displayed', (title) => {
     cy.get(`.cgdp-article-footer-citation`).should('include.text', title)
@@ -360,24 +364,37 @@ And('citation number {int} titled {string} has no link', (num, citText) => {
     cy.get('@cit').find('a').should('not.exist')
 })
 
-And('user selects the {string} content item', (dropDown) => {
-    cy.get(`input[id*="edit-field-landing-contents-add-more-add-more-button-cgov-two-item-feature-row"]`).click({ force: true });
+And('user selects the {string} mini landing page style', (style) => {
+    cy.get('#edit-field-mlp-page-style').select(style);
 });
 
-And('user clicks on the {string} link in the {string} text area', (title, cardOption) => {
-    cy.get(`summary.claro-details__summary:contains('${title}')`).click();
+And('user selects the {string} content item', (item) => {
+    cy.get(`input[id^="edit-field-landing-contents-add-more-"][value="${item}"]`).click({ force: true });
+
+    if (item === 'Add NCIDS Optional Heading 3 Feature Card Row') {
+        cy.get('input[name="field_landing_contents[0][subform][field_container_heading][0][value]"]')
+            .type('3 Feature Card Row');
+    }
 });
 
-And('user removes {string} section', (removeSection) => {
-    cy.get('#edit-field-landing-contents-0-top-links-remove-button').click({ force: true });
+And('user expands Featured Item in the NCIDS internal card', () => {
+    cy.contains('summary[aria-expanded="false"]', 'Featured Item').click();
+});
+
+And('user removes the NCIDS feature card row', () => {
+    cy.get('[id*="edit-field-landing-contents-0-top-paragraph-type-title"]')
+        .should('include.text', '3 Feature Card Row')
+        .parent()
+        .find('input[value="Remove"]')
+        .click({ force: true });
 });
 
 And('user confirms removal', () => {
-    cy.get(`li.confirm-remove.dropbutton-action input[value='Confirm removal']`).click({ force: true });
+    cy.get(`li.confirm-remove.dropbutton__item input[value='Confirm removal']`).click({ force: true });
 });
 
 And('user clicks on the title with url {string} from the list of content', (contentHref) => {
-    cy.get(`a[href*='${siteSection}/${contentHref}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href*='${siteSection}/${contentHref}-${randomStr}']`).click();
 });
 
 And('user clicks on {string} button item', (title) => {
@@ -389,6 +406,50 @@ And('user selects {string} item from main page content', (title) => {
 });
 
 // for promo image verification
+
+function selectPromotionalImage(image, fieldName) {
+    const picker = 'iframe.entity-browser-modal-iframe';
+    const applyButton = 'input#edit-submit-cgov-image-media-browser';
+    const resultCheckbox = 'input[type="checkbox"][name^="entity_browser_select"], input[type="checkbox"][id^="edit-entity-browser-select-media"]';
+
+    cy.contains('summary', 'Promotional Image').click();
+    cy.get(`input[name="${fieldName}_entity_browser_entity_browser"]`).click({ force: true });
+    cy.getIframeBody(picker).find('input#edit-name').clear().type(image);
+    cy.getIframeBody(picker).find(applyButton).then(($applyButton) => {
+        const unfilteredResults = Array.from($applyButton[0].ownerDocument.querySelectorAll(resultCheckbox));
+        cy.wrap($applyButton).click();
+
+        // Read the current iframe document on each retry because Apply can reload it.
+        cy.get(picker)
+            .should(($picker) => {
+                const result = $picker[0].contentDocument?.querySelector(resultCheckbox);
+                expect(result, `media picker result for "${image}"`).to.exist;
+                expect(unfilteredResults, `refreshed media picker result for "${image}"`).not.to.include(result);
+            })
+            .then(($picker) => {
+                cy.wrap($picker[0].contentDocument.querySelector(resultCheckbox)).check();
+            });
+    });
+    cy.getIframeBody(picker).find('input#edit-submit[value="Select image"]').click({ force: true });
+}
+
+And('user selects {string} as Promotional Image from the list of images', (image) => {
+    selectPromotionalImage(image, 'field_image_promotional');
+});
+
+And('user selects {string} as the External Link Block Promotional Image', (image) => {
+    selectPromotionalImage(image, 'field_override_image_promotional');
+});
+
+And('the promotional image preview shows {string}', (image) => {
+    cy.get('div[id^="edit-field-image-promotional-current-items"] img')
+        .should('have.attr', 'src')
+        .and('include', image);
+});
+
+Then('feature card image is displaying {string}', (image) => {
+    cy.get('.cgdp-feature-card-row .nci-card img').should('have.attr', 'src').and('include', image);
+});
 
 
 And('user selects {int} Promotional Image for the mini landing', (num) => {
@@ -413,11 +474,14 @@ Then('the page title is {string}', (title) => {
 });
 
 When('user clicks on {string} button to add translation', (addBtn) => {
-    cy.get(`li.add.dropbutton-action a:contains("${addBtn}")`).click({ force: true });
+    cy.get(`li.add.dropbutton__item a:contains("${addBtn}")`).click({ force: true });
 });
 
 When('user clicks on {string} button to edit translation', (editBtn) => {
-    cy.get(`li.edit.dropbutton-action a:contains("${editBtn}")`).eq(1).click({ force: true });
+    // Wait for the Translations page; otherwise a fast browser finds the Edit
+    // buttons on the previous listing page and clicks the wrong item.
+    cy.location('pathname').should('include', '/translations');
+    cy.get(`li.edit.dropbutton__item a:contains("${editBtn}")`).eq(1).click({ force: true });
 });
 
 
@@ -430,7 +494,7 @@ And('Related Resources section was translated as {string}', (relatedResources) =
 });
 
 And('dropdown to add link under related resources was translated to start with {string}', (dropDownText) => {
-    cy.get(`li[class*="-link dropbutton__item dropbutton-action"] input[value^='${dropDownText}']`).should('be.visible');
+    cy.get(`li.dropbutton__item[class*="-link"] input[value^='${dropDownText}']`).should('be.visible');
 });
 
 And('button to add citation was translated as {string}', (citationBtn) => {
@@ -494,11 +558,12 @@ And('the Card Title has a link {string} with href {string}', (linkText, linkHref
     if (linkHref.includes("{YEAR}")) {
         linkHref = linkHref.replaceAll("{YEAR}", currYear);
     }
-    cy.get(`a[href*="${linkHref}"] h3:contains('${linkText}')`).should('be.visible');
+    cy.contains(`.cgdp-feature-card-row a[href*="${linkHref}"] .nci-card__title`, linkText)
+        .should('be.visible');
 });
 
 And('feature card description reads {string}', (description) => {
-    cy.get(`div.feature-card p:contains('${description}')`).should('be.visible');
+    cy.contains('.cgdp-feature-card-row .nci-card__body p', description).should('be.visible');
 });
 
 And('user fills out the following fields', (dataTable) => {
@@ -512,7 +577,12 @@ And('user fills out the following fields', (dataTable) => {
 });
 
 And('user clicks on title with url {string} from the list of content', (contentHref) => {
-    cy.get(`a[href='${siteSection}/${contentHref}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${siteSection}/${contentHref}-${randomStr}']`).click();
+});
+
+// The Media list's title column is "name", not "title".
+And('user clicks on title with url {string} from the list of media', (mediaHref) => {
+    cy.get(`td[headers='view-name-table-column'] a[href='${siteSection}/${mediaHref}-${randomStr}']`).click();
 });
 
 And('user clicks on Edit page with url {string} from the list of content', (contentHref) => {
@@ -589,15 +659,15 @@ When('user confirms {string} action', (btnText) => {
 
 
 And('user clicks on title with url spanish path {string} site section plus {string}', (spPath, purl) => {
-    cy.get(`a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
 });
 
 And('user clicks on title with url spanish path {string} plus {string}', (spPath, purl) => {
-    cy.get(`a[href='${spPath}/${purl}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}/${purl}-${randomStr}']`).click();
 })
 
 And('user clicks on title with url spanish path {string} plus {string} plus {string}', (spPath, series, blog) => {
-    cy.get(`a[href='${spPath}/${series}-${randomStr}/${blog}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}/${series}-${randomStr}/${blog}-${randomStr}']`).click();
 })
 
 Given('user is navigating to the front end site with path {string}', (path) => {

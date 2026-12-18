@@ -19,6 +19,7 @@ Feature: User creating an image
             | Browser Title    | Article to test Image                    | field_browser_title    |
             | Meta Description | Article to test Image - Meta Description | field_page_description |
         And user selects "Automated Test Image" Lead Image from the list of images
+        And user selects "NCIDS Image" as Promotional Image from the list of images
         And browser waits
         And user selects "Review" from "Save as" dropdown
         When user saves the content page
@@ -26,6 +27,7 @@ Feature: User creating an image
         And user clicks on "Add content" action button
         And user clicks on "Mini Landing Page" content type
         Then page title is "Mini Landing Page"
+        And user selects the "NCIDS" mini landing page style
         When user selects test site section
         And user fills out the following fields
             | fieldLabel       | value                                             | field_name             |
@@ -33,22 +35,20 @@ Feature: User creating an image
             | Page Title       | Mini Landing Page to test Image                   | title                  |
             | Browser Title    | Mini Landing Page to test Image                   | field_browser_title    |
             | Meta Description | Mini Landing Page to test Image  Meta Description | field_page_description |
-        And user selects "Automated Test Image" as Promotional Image from the list of images
-        And browser waits
-        And user selects "Add Two Item Feature Card Row" content item
-        And user clicks on "Featured Item" link in the "Internal Feature Card" text area
+        And user selects the "Add NCIDS Optional Heading 3 Feature Card Row" content item
+        And user expands Featured Item in the NCIDS internal card
         And user clicks on "Select content" button item
-        And user selects "Article to test Image" item from main page content
+        And user selects "Article to test Image" item from the list
         And user clicks on "Select content" button to select item
         And "Article to test Image" had been selected
-        And user selects "Add List" content item
+        And user selects the "Add List" content item
         And user fills out the following fields
             | fieldLabel | value           | field_name                                           |
             | Title      | List Item Title | field_landing_contents[1][subform][field_list_title] |
-        And user selects "Title, Description, and Image" from "List Item Style" dropdown
+        And user selects "NCIDS Title, Description, and Image" as the list item style
         And user clicks on "Link" link in the Internal Link text area within List Items
         And user clicks on "Select content" button item
-        And user selects "Article to test Image" item from main page content
+        And user selects "Article to test Image" item from the list
         And user clicks on "Select content" button to select item
         And browser waits
         And user selects "Review" from "Save as" dropdown
@@ -79,8 +79,8 @@ Feature: User creating an image
         And credit reads "Test Credit"
         And "Enlarge Image" button is displayed
         When user is navigating to the front end site with path site section plus "mini-landing-page-image"
-        Then feature card image is displaying "feature_card_image"
-        And item in the list has an image "thumbnail_image"
+        Then feature card image is displaying "panoramic_image"
+        And item in the list has an image "ncids_collections_media_4x3"
 
     Scenario: Translate an image
         Given user is navigating to "/user/login?show_login_fields=true"

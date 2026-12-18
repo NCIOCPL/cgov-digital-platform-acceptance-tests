@@ -74,7 +74,7 @@ Then('user selects {string} option from Operations dropdown for media with title
 });
 
 When('user clicks on {string} button to edit translation of {string}', (editButton, fileName) => {
-    cy.get(`a:contains("${fileName}")`).parent().parent().find('li.edit.dropbutton-action').find('a').should('have.text', editButton).click({ force: true });
+    cy.get(`a:contains("${fileName}")`).parent().parent().find('li.edit.dropbutton__item').find('a').should('have.text', editButton).click({ force: true });
 })
 
 And('user deletes test file and translation with url {string}', (url) => {
@@ -90,7 +90,7 @@ And('user deletes test file and translation with url {string}', (url) => {
 });
 
 And('user clicks on title with url spanish path {string} site section plus {string}', (spPath, purl) => {
-    cy.get(`a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
+    cy.get(`td[headers='view-title-table-column'] a[href='${spPath}${siteSection}/${purl}-${randomStr}']`).click();
 });
 
 And('user selects {string} from {int} list style dropdown', (option, index) => {

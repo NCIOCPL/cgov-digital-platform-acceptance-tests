@@ -57,14 +57,6 @@ And('user selects {string} Lead Image from the list of images', (image) => {
 });
 
 
-And('user selects {string} content item', (dropDown) => {
-    cy.get(`input[value='${dropDown}']`).click({ force: true })
-})
-
-And('user clicks on {string} link in the {string} text area', (title, cartOption) => {
-    cy.get(`summary[aria-expanded='false']:contains('${title}')`).click({ force: true })
-})
-
 And('user clicks on {string} button to select item', (title) => {
     cy.getIframeBody('iframe[name="entity_browser_iframe_cgov_content_browser"]').find(`input[value="${title}"]`).click({ force: true })
 })
@@ -73,21 +65,15 @@ And('user clicks on {string} link in the Internal Link text area within List Ite
     cy.get(`summary[role='button']:contains('${linkBtn}')`).click({ force: true });
 })
 
+And('user selects {string} as the list item style', (style) => {
+    cy.get('select[id*="subform-field-list-item-style"]').select(style);
+});
+
 
 And('user selects {int} item from the media list', (num) => {
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find('input.form-checkbox').eq(num - 1).check();
 });
 
-
-And('user selects {string} as Promotional Image from the list of images', (image) => {
-    cy.get('summary:contains("Promotional Image")').parent().click()
-    cy.get('input[name="field_image_promotional_entity_browser_entity_browser"]').click({ force: true })
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-name").type(image);
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-submit-cgov-image-media-browser").click();
-    cy.wait(2000)
-    cy.getIframeBody('iframe#entity_browser_iframe_cgov_image_browser').find("input[type=checkbox]").eq(0).check()
-    cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input[id='edit-submit'][value='Select image']").click({ force: true })
-})
 
 And('user selects {string} from the list of media', (image) => {
     cy.getIframeBody('iframe.entity-browser-modal-iframe').find("input#edit-name").type(image);
@@ -126,14 +112,8 @@ And('{string} button is displayed', (enlarge) => {
     cy.get('.cgdp-image__enlarge').should('be.visible').and('include.text', enlarge);
 });
 
-Then('feature card image is displaying {string}', (image) => {
-    cy.get('.feature-primary.flex-columns.row img').should('have.attr','src').then((attrSrc) => {
-        expect(attrSrc).to.include(image);
-    })
-});
-
 Then('item in the list has an image {string}', (image) => {
-    cy.get('.image.item-image > img').should('have.attr','src').then((attrSrc) => {
+    cy.get('.cgdp-list .usa-collection__item img').should('have.attr','src').then((attrSrc) => {
         expect(attrSrc).to.include(image);
     })
 });
