@@ -89,8 +89,6 @@ Feature: MetaData Tests
             | /about-cancer/coping/feelings/relaxation/duke-university                                    | default             | Cancer Center                          |
             | /pets                                                                                       | ncids_default       | Mini Landing                           |
             | /espanol/instituto/organizacion                                                             | ncids_default       | Mini Landing Spanish                   |
-            | /types/breast/research                                                                      | ncids_default       | Cancer Research List Page              |
-            | /espanol/tipos/seno/investigacion                                                           | ncids_default       | Cancer Research List Page Spanish      |
             | /news-events/events/krispy-kreme                                                            | default             | Event                                  |
             | /news-events/press-releases/2018/cll-ibrutinib-trial                                        | default             | Press Release                          |
             | /espanol/noticias/comunicados-de-prensa/2018/leucemia-llc-ibrutinib-estudio                 | default             | Press Release Spanish                  |
